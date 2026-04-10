@@ -20,8 +20,10 @@ containers/
     ├── metube/
     ├── myspeed/
     ├── networking-toolbox/
+    ├── obsidian/
     ├── omnitools/
     ├── portainer/
+    ├── prowlarr/
     ├── qbittorent/
     ├── searxng/
     ├── semaphoreui/
@@ -50,9 +52,11 @@ containers/
 | **MeTube** | Téléchargeur YouTube (yt-dlp) | `5992` |
 | **MySpeed** | Surveillance vitesse internet | `5216` |
 | **Networking Toolbox** | Outils réseau (ping, traceroute, DNS, etc.) via interface web | `8888` |
+| **Obsidian** | Application de prise de notes (GUI web via navigateur) | `3001` (HTTPS) |
 | **OmniTools** | Suite d'outils utilitaires | `8678` |
 | **OpenSpeedTest** | Test de vitesse réseau local | `8004` |
 | **Portainer** | Interface de gestion Docker | - |
+| **Prowlarr** | Gestionnaire d'indexeurs pour Sonarr, Radarr, Lidarr, etc. | `9696` |
 | **qBittorrent** | Client torrent | `9865` |
 | **SearXNG** | Métamoteur de recherche privé | `5147` |
 | **Semaphore UI** | Interface Ansible (CI/CD) | `3000` |

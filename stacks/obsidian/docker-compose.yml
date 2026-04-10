@@ -1,0 +1,28 @@
+services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:latest
+    container_name: Obsidian
+    hostname: obsidian
+    mem_limit: 2g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ports:
+      - 3000:3000
+      - 3001:3001
+    volumes:
+      - /volume1/docker/obsidian/config:/config:rw
+    shm_size: "1gb"
+    environment:
+      PUID: 1027
+      PGID: 100
+      TZ: 'America/Montreal'
+      CUSTOM_USER: ${OBSIDIAN_USER:-}
+      PASSWORD: ${OBSIDIAN_PASSWORD:-}
+    healthcheck:
+      test: ["CMD", "curl", "-kf", "https://localhost:3001/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
