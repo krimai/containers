@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   db:
     image: postgres:16.6
@@ -17,6 +16,7 @@ services:
     volumes:
       - /volume1/docker/vaultwarden/db:/var/lib/postgresql/data:rw
     environment:
+      TZ: 'America/Montreal'
       POSTGRES_DB: vaultwarden
       POSTGRES_USER: vaultwardenuser
       POSTGRES_PASSWORD: VaultwardenSyno
@@ -37,6 +37,7 @@ services:
     volumes:
       - /volume1/docker/vaultwarden/data:/data:rw
     environment:
+      TZ: 'America/Montreal'
       ROCKET_PORT: 4020
       DATABASE_URL: postgresql://vaultwardenuser:VaultwardenSyno@vaultwarden-db:5432/vaultwarden
       ADMIN_TOKEN: KrimaiVaultwardenSynologyds15157

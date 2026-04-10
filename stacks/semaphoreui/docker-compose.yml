@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   semaphore-postgres:
     image: postgres:16-alpine
@@ -11,6 +10,7 @@ services:
       POSTGRES_USER: semaphore
       POSTGRES_PASSWORD: semaphorepass
       POSTGRES_DB: semaphore
+      TZ: 'America/Montreal'
 
 
   semaphore-ui:
@@ -21,6 +21,7 @@ services:
     volumes:
       - /volume1/docker/semaphore/data:/tmp/semaphore
     environment:
+      TZ: 'America/Montreal'
       SEMAPHORE_DB_USER: semaphore
       SEMAPHORE_DB_PASS: semaphorepass
       SEMAPHORE_DB_HOST: semaphore-postgres

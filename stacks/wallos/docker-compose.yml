@@ -5,7 +5,7 @@ services:
     ports:
       - "3500:80/tcp"
     environment:
-      TZ: 'America/Toronto'
+      TZ: 'America/Montreal'
     # Volumes store your data between container upgrades
     volumes:
       - '/volume1/docker/wallos/db:/var/www/html/db'

@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   speedtest-tracker:
     image: lscr.io/linuxserver/speedtest-tracker:latest
@@ -9,12 +7,12 @@ services:
     environment:
       - PUID=1024          # UID de ton utilisateur Synology (à adapter)
       - PGID=100           # GID du groupe docker (généralement 100)
-      - TZ=America/Montreal
+      - TZ='America/Montreal'
       - APP_KEY=base64:PHc9nIzV4KtmA5wjWmUQP4MsK3MNiP+eGQpV54/xOkM=
       - APP_URL=http://localhost:8080
       - DB_CONNECTION=sqlite
       - SPEEDTEST_SCHEDULE=0 */3 * * *     # Test toutes les 3 heures
-      - DISPLAY_TIMEZONE=America/Montreal
+      - DISPLAY_TIMEZONE='America/Montreal'
       - PRUNE_RESULTS_OLDER_THAN=30
       - APP_DEBUG=true
     volumes:

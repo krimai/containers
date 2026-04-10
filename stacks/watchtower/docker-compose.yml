@@ -15,7 +15,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /etc/localtime:/etc/localtime:ro  # pour TZ correct dans les logs [web:46]
     environment:
-      TZ: America/Montreal
+      TZ: 'America/Montreal'
       WATCHTOWER_CLEANUP: "true"          # Booléen attendu (string OK) [web:46]
       WATCHTOWER_REMOVE_VOLUMES: "false"  # Ne touche pas à tes volumes nommés [web:42]
       DOCKER_API_VERSION: "1.41"          # OK si ton moteur est 20.10.x [web:40]
