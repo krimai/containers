@@ -15,6 +15,7 @@ containers/
     ├── homeassistant/
     ├── homepage/
     ├── ittools/
+    ├── jackett/
     ├── kavita/
     ├── metube/
     ├── myspeed/
@@ -43,6 +44,7 @@ containers/
 | **Home Assistant** | Plateforme domotique | `host network` (8123) |
 | **Homepage** | Dashboard avec intégrations services | `1113` |
 | **IT-Tools** | Collection d'outils pour développeurs | `5545` |
+| **Jackett** | Proxy d'indexeurs de torrents (Sonarr, Radarr, etc.) | `9117` |
 | **Kavita** | Serveur de lecture (manga, comics, livres) | `5471` |
 | **Komf** | Gestionnaire de métadonnées pour Kavita | `8085` |
 | **MeTube** | Téléchargeur YouTube (yt-dlp) | `5992` |
