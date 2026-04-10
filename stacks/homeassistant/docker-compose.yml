@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  homeassistant:
+    image: homeassistant/home-assistant
+    container_name: Home-Assistant
+    security_opt:
+      - no-new-privileges:true
+    dns:
+      - 21.21.21.2
+      - 1.1.1.2
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8123/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    network_mode: host
+    volumes:
+      - /volume1/docker/homeassistant:/config:rw  # Sur SSD pour perf DB [web:23]
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      TZ: America/Montreal  # Adapté à votre localisation Montréal [web:15]
+    restart: unless-stopped  # Plus robuste que on-failure pour prod

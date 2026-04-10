@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  semaphore-postgres:
+    image: postgres:16-alpine
+    restart: always
+    ports:
+      - '5433:5432'
+    volumes:
+      - /volume1/docker/semaphore/postgres:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: semaphore
+      POSTGRES_PASSWORD: semaphorepass
+      POSTGRES_DB: semaphore
+
+
+  semaphore-ui:
+    image: semaphoreui/semaphore:latest
+    restart: always
+    ports:
+      - '3000:3000'
+    volumes:
+      - /volume1/docker/semaphore/data:/tmp/semaphore
+    environment:
+      SEMAPHORE_DB_USER: semaphore
+      SEMAPHORE_DB_PASS: semaphorepass
+      SEMAPHORE_DB_HOST: semaphore-postgres
+      SEMAPHORE_DB_PORT: 5432
+      SEMAPHORE_DB_DIALECT: postgres
+      SEMAPHORE_DB: semaphore
+      SEMAPHORE_ADMIN: admin
+      SEMAPHORE_ADMIN_NAME: admin
+      SEMAPHORE_ADMIN_EMAIL: xavihy@gmail.com
+      SEMAPHORE_ADMIN_PASSWORD: ${SEMAPHORE_ADMIN_PASSWORD}
+    depends_on:
+      - semaphore-postgres

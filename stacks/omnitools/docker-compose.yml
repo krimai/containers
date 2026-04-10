@@ -1,0 +1,8 @@
+services:
+  omnitools:
+    image: iib0011/omni-tools:latest
+    container_name: OmniTools
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - 8678:80

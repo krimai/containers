@@ -1,0 +1,22 @@
+services:
+  dozzle:
+    container_name: Dozzle
+    image: amir20/dozzle:latest
+    mem_limit: 3g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ports:
+      - 2892:8080
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /volume1/docker/dozzle:/data:rw
+    environment:
+     DOZZLE_AUTH_PROVIDER: simple
+    healthcheck:
+      test: ["CMD", "/dozzle", "healthcheck"]
+      interval: 3s
+      timeout: 30s
+      retries: 5
+      start_period: 30s

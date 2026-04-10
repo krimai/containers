@@ -1,0 +1,14 @@
+version: '3.9'
+services:
+  searxng:
+    image: searxng/searxng
+    container_name: SearXNG
+    mem_limit: 8g
+    cpu_shares: 2048
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - /volume1/docker/searxng:/etc/searxng:rw 
+    restart: on-failure:5
+    ports:
+      - 5147:8080

@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  qbittorrent:
+    container_name: qBittorrent
+    image: ghcr.io/linuxserver/qbittorrent:latest
+    healthcheck:
+     test: curl -f http://localhost:9865/ || exit 1
+    mem_limit: 6g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    network_mode: host
+    tty: true
+    restart: on-failure:5
+    ports:
+      - 6881:6881
+      - 6881:6881/udp
+      - 9865:9865
+    volumes:
+      - /volume1/docker/qbittorrent:/config:rw
+      - /volume1/docker/qbittorrent/downloads:/downloads:rw
+    environment:
+     WEBUI_PORT: 9865
+     PUID: 1024
+     PGID: 100
+     TZ: America/Toronto
+
+     

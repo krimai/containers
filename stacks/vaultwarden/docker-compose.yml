@@ -1,0 +1,54 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16.6
+    container_name: Vaultwarden-DB
+    hostname: vaultwarden-db
+    mem_limit: 512m
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    user: 1024:100
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-d", "vaultwarden", "-U", "vaultwardenuser"]
+      timeout: 45s
+      interval: 10s
+      retries: 10
+    volumes:
+      - /volume1/docker/vaultwarden/db:/var/lib/postgresql/data:rw
+    environment:
+      POSTGRES_DB: vaultwarden
+      POSTGRES_USER: vaultwardenuser
+      POSTGRES_PASSWORD: VaultwardenSyno
+    restart: on-failure:5
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: Vaultwarden
+    hostname: vaultwarden
+    mem_limit: 256m
+    mem_reservation: 96m
+    cpu_shares: 1024
+    security_opt:
+      - no-new-privileges:true
+    user: 1024:100
+    ports:
+      - 4080:4020
+    volumes:
+      - /volume1/docker/vaultwarden/data:/data:rw
+    environment:
+      ROCKET_PORT: 4020
+      DATABASE_URL: postgresql://vaultwardenuser:VaultwardenSyno@vaultwarden-db:5432/vaultwarden
+      ADMIN_TOKEN: KrimaiVaultwardenSynologyds15157
+      DISABLE_ADMIN_TOKEN: false
+      DOMAIN: https://krimai.synology.me
+      SMTP_HOST: smtp.gmail.com
+      SMTP_FROM: xavihy@gmail.com
+      SMTP_PORT: 587
+      SMTP_SECURITY: starttls
+      SMTP_USERNAME: xavihy@gmail.com
+      SMTP_PASSWORD: cnsoneldjbvmuimr
+    restart: on-failure:5
+    depends_on:
+      db:
+        condition: service_started

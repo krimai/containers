@@ -1,0 +1,35 @@
+version: "3.9"
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    ports:
+      - "1113:3000"
+    volumes:
+      - /volume1/docker/homepage:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - PUID=1027
+      - PGID=100
+      - TZ=America/Montreal
+      - HOMEPAGE_ALLOWED_HOSTS=ds1515.lab.lo:1113,21.21.21.2:1113,localhost:1113,127.0.0.1:1113
+      - HOMEPAGE_VAR_SYNOLOGY_USER=homepage
+      - HOMEPAGE_VAR_SYNOLOGY_PASS=v5gEPMTomate
+      - HOMEPAGE_VAR_PLEX_TOKEN=3fMxEcoTHbJRbYYCSJm5A7n76DyYQ
+      - HOMEPAGE_VAR_QBIT_USER=admin
+      - HOMEPAGE_VAR_QBIT_PASS=Lun2miel
+      - HOMEPAGE_VAR_ADGUARD_USER=admin
+      - HOMEPAGE_VAR_ADGUARD_PASS=Lun2miel
+      - HOMEPAGE_VAR_SPEEDTEST_TOKEN=dashboard
+      - HOMEPAGE_VAR_DOCKHAND_USER=xavier
+      - HOMEPAGE_VAR_DOCKHAND_PASS=Lun2miel12!"
+      - HOMEPAGE_VAR_WATCHTOWER_KEY=ee06dbea3da49d6f381405277f2fe291e16b312019185f16a8dadbd01dda70ab
+      - HOMEPAGE_VAR_PORTAINER_KEY=ptr_gbZLq24V7Y/ekkN+hE4OiMnxTy7at/ionJKHombgCc4=
+      - HOMEPAGE_VAR_OPENWEATHER_APIKEY=changeme
+      - HOMEPAGE_VAR_WEATHERAPI_APIKEY=changeme
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5

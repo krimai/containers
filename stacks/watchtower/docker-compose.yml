@@ -1,0 +1,32 @@
+services:
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: watchtower
+    hostname: watchtower
+    mem_limit: 512m
+    mem_reservation: 128m
+    ports:
+      - 8081:8080
+    cpu_shares: 512
+    security_opt:
+      - no-new-privileges=true
+    read_only: true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/localtime:/etc/localtime:ro  # pour TZ correct dans les logs [web:46]
+    environment:
+      TZ: America/Montreal
+      WATCHTOWER_CLEANUP: "true"          # Booléen attendu (string OK) [web:46]
+      WATCHTOWER_REMOVE_VOLUMES: "false"  # Ne touche pas à tes volumes nommés [web:42]
+      DOCKER_API_VERSION: "1.41"          # OK si ton moteur est 20.10.x [web:40]
+      WATCHTOWER_INCLUDE_RESTARTING: "true"
+      WATCHTOWER_INCLUDE_STOPPED: "false"
+      WATCHTOWER_SCHEDULE: "0 0 */4 * * *"  # Toutes les 4h, cron à 6 champs [web:42][web:44]
+      WATCHTOWER_LABEL_ENABLE: "false"
+      WATCHTOWER_ROLLING_RESTART: "false"   # Redémarrage un par un [web:42]
+      WATCHTOWER_TIMEOUT: "30s"
+      WATCHTOWER_LOG_FORMAT: "Pretty"
+      # --- Métriques Prometheus ---
+      WATCHTOWER_HTTP_API_METRICS: "true"  # Active l'endpoint /v1/metrics
+      WATCHTOWER_HTTP_API_TOKEN: "ee06dbea3da49d6f381405277f2fe291e16b312019185f16a8dadbd01dda70ab"  # Bearer token obligatoire
+    restart: unless-stopped
