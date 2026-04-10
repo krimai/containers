@@ -18,6 +18,7 @@ containers/
     ├── kavita/
     ├── metube/
     ├── myspeed/
+    ├── networking-toolbox/
     ├── omnitools/
     ├── portainer/
     ├── qbittorent/
@@ -46,6 +47,7 @@ containers/
 | **Komf** | Gestionnaire de métadonnées pour Kavita | `8085` |
 | **MeTube** | Téléchargeur YouTube (yt-dlp) | `5992` |
 | **MySpeed** | Surveillance vitesse internet | `5216` |
+| **Networking Toolbox** | Outils réseau (ping, traceroute, DNS, etc.) via interface web | `8888` |
 | **OmniTools** | Suite d'outils utilitaires | `8678` |
 | **OpenSpeedTest** | Test de vitesse réseau local | `8004` |
 | **Portainer** | Interface de gestion Docker | - |
