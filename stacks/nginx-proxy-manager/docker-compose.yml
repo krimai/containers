@@ -1,0 +1,27 @@
+services:
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: Nginx-Proxy-Manager
+    hostname: nginx-proxy-manager
+    mem_limit: 512m
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ports:
+      - 8080:80     # HTTP public
+      - 8443:443   # HTTPS public
+      - 81:81     # Interface d'administration
+    volumes:
+      - /volume1/docker/nginx-proxy-manager/data:/data:rw
+      - /volume1/docker/nginx-proxy-manager/letsencrypt:/etc/letsencrypt:rw
+    environment:
+      TZ: 'America/Montreal'
+      DB_SQLITE_FILE: '/data/database.sqlite'
+      DISABLE_IPV6: 'true'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:81/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

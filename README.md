@@ -20,6 +20,7 @@ containers/
     ├── metube/
     ├── myspeed/
     ├── networking-toolbox/
+    ├── nginx-proxy-manager/
     ├── obsidian/
     ├── omnitools/
     ├── portainer/
@@ -52,6 +53,7 @@ containers/
 | **MeTube** | Téléchargeur YouTube (yt-dlp) | `5992` |
 | **MySpeed** | Surveillance vitesse internet | `5216` |
 | **Networking Toolbox** | Outils réseau (ping, traceroute, DNS, etc.) via interface web | `8888` |
+| **Nginx Proxy Manager** | Reverse proxy avec gestion de certificats SSL/TLS | `81` (admin), `80`, `443` |
 | **Obsidian** | Application de prise de notes (GUI web via navigateur) | `3001` (HTTPS) |
 | **OmniTools** | Suite d'outils utilitaires | `8678` |
 | **OpenSpeedTest** | Test de vitesse réseau local | `8004` |
