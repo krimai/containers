@@ -1,0 +1,31 @@
+services:
+  gitea:
+    image: docker.gitea.com/gitea:latest
+    container_name: Gitea
+    hostname: gitea
+    mem_limit: 1g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ports:
+      - 3030:3000
+      - 2222:22
+    volumes:
+      - /volume1/docker/gitea/data:/data:rw
+    environment:
+      TZ: 'America/Montreal'
+      USER_UID: 1027
+      USER_GID: 100
+      GITEA__server__DOMAIN: ${GITEA_DOMAIN:-localhost}
+      GITEA__server__ROOT_URL: ${GITEA_ROOT_URL:-http://localhost:3030}
+      GITEA__server__SSH_DOMAIN: ${GITEA_DOMAIN:-localhost}
+      GITEA__server__SSH_PORT: 2222
+      GITEA__security__SECRET_KEY: ${GITEA_SECRET_KEY}
+      GITEA__security__INTERNAL_TOKEN: ${GITEA_INTERNAL_TOKEN}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

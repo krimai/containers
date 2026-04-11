@@ -41,6 +41,7 @@ containers/
 |-------|-------------|------|
 | **AdGuard Home** | Bloqueur DNS de publicités et tracking | `host network` (53, 3000) |
 | **Dashy** | Dashboard personnalisable | `1114` |
+| **Gitea** | Forge Git auto-hébergée (dépôts, issues, CI/CD) | `3030` (web), `2222` (SSH) |
 | **Dockhand** | Interface de gestion Docker simplifiée | `3866` |
 | **Dozzle** | Visualiseur de logs Docker en temps réel | `2892` |
 | **Home Assistant** | Plateforme domotique | `host network` (8123) |
