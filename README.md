@@ -12,6 +12,7 @@ containers/
     ├── dashy/
     ├── dockhand/
     ├── dozzle/
+    ├── gitea/
     ├── homeassistant/
     ├── homepage/
     ├── ittools/
@@ -32,7 +33,9 @@ containers/
     ├── uptimekuma/
     ├── vaultwarden/
     ├── wallos/
-    └── watchtower/
+    ├── watchtower/
+    ├── wazuh/
+    └── youtubedl-material/
 ```
 
 ## 📋 Stacks disponibles
