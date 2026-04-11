@@ -9,8 +9,8 @@ services:
       - no-new-privileges:true
     restart: on-failure:5
     ports:
-      - 3000:3000
-      - 3001:3001
+      - 3500:3000
+      - 3501:3001
     volumes:
       - /volume1/docker/obsidian/config:/config:rw
     shm_size: "1gb"
@@ -21,7 +21,7 @@ services:
       CUSTOM_USER: ${OBSIDIAN_USER:-}
       PASSWORD: ${OBSIDIAN_PASSWORD:-}
     healthcheck:
-      test: ["CMD", "curl", "-kf", "https://localhost:3001/"]
+      test: ["CMD", "curl", "-kf", "https://localhost:3501/"]
       interval: 30s
       timeout: 10s
       retries: 3
