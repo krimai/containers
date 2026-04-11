@@ -14,6 +14,7 @@ services:
     volumes:
       - /volume1/docker/obsidian/config:/config:rw
     shm_size: "1gb"
+    ipc: host
     environment:
       PUID: 1027
       PGID: 100
