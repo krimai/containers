@@ -63,7 +63,9 @@ containers/
 | **Uptime Kuma** | Monitoring de services | `3444` |
 | **Vaultwarden** | Gestionnaire de mots de passe (Bitwarden) | `4080` |
 | **Wallos** | Suivi des abonnements | `3500` |
+| **Wazuh** | Plateforme SIEM/XDR (sécurité, monitoring, détection d'intrusion) | `8443` (HTTPS) |
 | **Watchtower** | Mise à jour automatique des conteneurs | `8081` |
+| **YoutubeDL-Material** | Téléchargeur YouTube/médias (interface Material Design) | `8998` |
 
 ## 🚀 Utilisation avec Portainer
 

@@ -1,0 +1,139 @@
+services:
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:latest
+    container_name: Wazuh-Indexer
+    hostname: wazuh.indexer
+    mem_limit: 4g
+    cpu_shares: 1024
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - 9200:9200
+    environment:
+      TZ: 'America/Montreal'
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+      bootstrap.memory_lock: "true"
+      node.name: wazuh.indexer
+      cluster.initial_cluster_manager_nodes: wazuh.indexer
+      INDEXER_USERNAME: ${INDEXER_USERNAME:-admin}
+      INDEXER_PASSWORD: ${INDEXER_PASSWORD}
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - /volume1/docker/wazuh/certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro
+      - /volume1/docker/wazuh/certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/indexer.pem:ro
+      - /volume1/docker/wazuh/certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/indexer-key.pem:ro
+      - /volume1/docker/wazuh/certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro
+      - /volume1/docker/wazuh/certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fks https://localhost:9200/_plugins/_security/health | grep -q '\"status\":\"UP\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  wazuh.manager:
+    image: wazuh/wazuh-manager:latest
+    container_name: Wazuh-Manager
+    hostname: wazuh.manager
+    mem_limit: 2g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 655360
+        hard: 655360
+    ports:
+      - 1514:1514
+      - 1515:1515
+      - 514:514/udp
+      - 55000:55000
+    environment:
+      TZ: 'America/Montreal'
+      INDEXER_USERNAME: ${INDEXER_USERNAME:-admin}
+      INDEXER_PASSWORD: ${INDEXER_PASSWORD}
+      WAZUH_INDEXER_HOSTS: wazuh.indexer:9200
+      API_USERNAME: ${API_USERNAME:-wazuh-wui}
+      API_PASSWORD: ${API_PASSWORD}
+    volumes:
+      - wazuh-manager-api-config:/var/wazuh-manager/api/configuration
+      - wazuh-manager-etc:/var/wazuh-manager/etc
+      - wazuh-manager-logs:/var/wazuh-manager/logs
+      - wazuh-manager-queue:/var/wazuh-manager/queue
+      - wazuh-manager-var-multigroups:/var/wazuh-manager/var/multigroups
+      - /volume1/docker/wazuh/certs/root-ca.pem:/var/wazuh-manager/etc/certs/root-ca.pem:ro
+      - /volume1/docker/wazuh/certs/wazuh.manager.pem:/var/wazuh-manager/etc/certs/manager.pem:ro
+      - /volume1/docker/wazuh/certs/wazuh.manager-key.pem:/var/wazuh-manager/etc/certs/manager-key.pem:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -k -s -o /dev/null https://localhost:55000 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    depends_on:
+      wazuh.indexer:
+        condition: service_healthy
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:latest
+    container_name: Wazuh-Dashboard
+    hostname: wazuh.dashboard
+    mem_limit: 1g
+    cpu_shares: 512
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ports:
+      - 8443:5601
+    environment:
+      TZ: 'America/Montreal'
+      SERVER_PORT: 5601
+      SERVER_HOST: 0.0.0.0
+      OPENSEARCH_HOSTS: https://wazuh.indexer:9200
+      INDEXER_USERNAME: ${INDEXER_USERNAME:-admin}
+      INDEXER_PASSWORD: ${INDEXER_PASSWORD}
+      DASHBOARD_USERNAME: ${DASHBOARD_USERNAME:-kibanaserver}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD}
+      WAZUH_API_URL: https://wazuh.manager
+      API_USERNAME: ${API_USERNAME:-wazuh-wui}
+      API_PASSWORD: ${API_PASSWORD}
+      SERVER_SSL_CERTIFICATE: /usr/share/wazuh-dashboard/config/certs/dashboard.pem
+      SERVER_SSL_KEY: /usr/share/wazuh-dashboard/config/certs/dashboard-key.pem
+      OPENSEARCH_SSL_CERTIFICATE_AUTHORITIES: /usr/share/wazuh-dashboard/config/certs/root-ca.pem
+    volumes:
+      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/config
+      - /volume1/docker/wazuh/certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/config/certs/dashboard.pem:ro
+      - /volume1/docker/wazuh/certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/config/certs/dashboard-key.pem:ro
+      - /volume1/docker/wazuh/certs/root-ca.pem:/usr/share/wazuh-dashboard/config/certs/root-ca.pem:ro
+    healthcheck:
+      test: ["CMD", "curl", "-k", "-s", "-o", "/dev/null", "https://localhost:5601/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      wazuh.indexer:
+        condition: service_healthy
+      wazuh.manager:
+        condition: service_healthy
+
+volumes:
+  wazuh-manager-api-config:
+  wazuh-manager-etc:
+  wazuh-manager-logs:
+  wazuh-manager-queue:
+  wazuh-manager-var-multigroups:
+  wazuh-indexer-data:
+  wazuh-dashboard-config:

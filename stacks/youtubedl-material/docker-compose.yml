@@ -1,0 +1,29 @@
+services:
+  youtubedl-material:
+    image: tzahi12345/youtubedl-material:latest
+    container_name: YoutubeDL-Material
+    hostname: youtubedl-material
+    mem_limit: 2g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ports:
+      - 8998:17442
+    volumes:
+      - /volume1/docker/youtubedl-material/appdata:/app/appdata:rw
+      - /volume1/docker/youtubedl-material/audio:/app/audio:rw
+      - /volume1/docker/youtubedl-material/video:/app/video:rw
+      - /volume1/docker/youtubedl-material/subscriptions:/app/subscriptions:rw
+      - /volume1/docker/youtubedl-material/users:/app/users:rw
+    environment:
+      UID: 1027
+      GID: 100
+      TZ: 'America/Montreal'
+      ytdl_use_local_db: 'true'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:17442/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
