@@ -10,8 +10,8 @@ services:
     ports:
       - 5471:5000
     volumes:
-      - /home/svc-podman/container-data/kavita/config:/kavita/config:rw,Z
-      - /home/svc-podman/container-data/kavita/data:/manga:rw,Z
+      - /home/svc-podman/containers/data/kavita/config:/kavita/config:rw,Z
+      - /home/svc-podman/containers/data/kavita/data:/manga:rw,Z
     restart: on-failure:5
 
   komf:
@@ -27,4 +27,4 @@ services:
       - KOMF_KAVITA_API_KEY=${KOMF_KAVITA_API_KEY:?Set KOMF_KAVITA_API_KEY}
       - KOMF_LOG_LEVEL=INFO
     volumes:
-      - /home/svc-podman/container-data/kavita/komf:/config:Z
+      - /home/svc-podman/containers/data/kavita/komf:/config:Z

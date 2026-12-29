@@ -4,25 +4,24 @@ services:
     restart: always
     userns_mode: "keep-id:uid=999,gid=999"
     ports:
-      - '5433:5432'
+      - "5433:5432"
     volumes:
-      - /home/svc-podman/container-data/semaphore/postgres:/var/lib/postgresql/data:Z
+      - /home/svc-podman/containers/data/semaphore/postgres:/var/lib/postgresql/data:Z
     environment:
       POSTGRES_USER: semaphore
       POSTGRES_PASSWORD: ${SEMAPHORE_DB_PASSWORD:?Set SEMAPHORE_DB_PASSWORD}
       POSTGRES_DB: semaphore
-      TZ: 'America/Montreal'
-
+      TZ: "America/Montreal"
 
   semaphore-ui:
     image: docker.io/semaphoreui/semaphore:latest
     restart: always
     ports:
-      - '3000:3000'
+      - "3000:3000"
     volumes:
-      - /home/svc-podman/container-data/semaphore/data:/tmp/semaphore:Z
+      - /home/svc-podman/containers/data/semaphore/data:/tmp/semaphore:Z
     environment:
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
       SEMAPHORE_DB_USER: semaphore
       SEMAPHORE_DB_PASS: ${SEMAPHORE_DB_PASSWORD:?Set SEMAPHORE_DB_PASSWORD}
       SEMAPHORE_DB_HOST: semaphore-postgres

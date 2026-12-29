@@ -12,12 +12,12 @@ services:
     ports:
       - 9117:9117
     volumes:
-      - /home/svc-podman/container-data/jackett/config:/config:rw,Z
-      - /home/svc-podman/container-data/jackett/blackhole:/downloads:rw,Z
+      - /home/svc-podman/containers/data/jackett/config:/config:rw,Z
+      - /home/svc-podman/containers/data/jackett/blackhole:/downloads:rw,Z
     environment:
       PUID: ${PODMAN_UID:?Set PODMAN_UID}
       PGID: ${PODMAN_GID:?Set PODMAN_GID}
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
       AUTO_UPDATE: ${AUTO_UPDATE:-false}
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9117/"]

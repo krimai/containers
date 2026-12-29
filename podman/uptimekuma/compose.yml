@@ -8,10 +8,10 @@ services:
     ports:
       - 3444:3001
     volumes:
-      - /home/svc-podman/container-data/uptimekuma:/app/data:rw,Z
+      - /home/svc-podman/containers/data/uptimekuma:/app/data:rw,Z
       - "${PODMAN_SOCKET:?Set PODMAN_SOCKET}:/var/run/docker.sock"
     environment:
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
     restart: on-failure:5
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001"]

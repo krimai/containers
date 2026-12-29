@@ -18,7 +18,7 @@ services:
     ports:
       - 9200:9200
     environment:
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
       OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
       bootstrap.memory_lock: "true"
       node.name: wazuh.indexer
@@ -27,13 +27,17 @@ services:
       INDEXER_PASSWORD: ${INDEXER_PASSWORD:?Set INDEXER_PASSWORD}
     volumes:
       - wazuh-indexer-data:/var/lib/wazuh-indexer
-      - /home/svc-podman/container-data/wazuh/certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/indexer.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/indexer-key.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/indexer.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/indexer-key.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro,z
     healthcheck:
-      test: ["CMD-SHELL", "curl -fks https://localhost:9200/_plugins/_security/health | grep -q '\"status\":\"UP\"'"]
+      test:
+        [
+          "CMD-SHELL",
+          'curl -fks https://localhost:9200/_plugins/_security/health | grep -q ''"status":"UP"''',
+        ]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -61,7 +65,7 @@ services:
       - 5514:514/udp
       - 55000:55000
     environment:
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
       INDEXER_USERNAME: ${INDEXER_USERNAME:-admin}
       INDEXER_PASSWORD: ${INDEXER_PASSWORD:?Set INDEXER_PASSWORD}
       WAZUH_INDEXER_HOSTS: wazuh.indexer:9200
@@ -73,11 +77,15 @@ services:
       - wazuh-manager-logs:/var/wazuh-manager/logs
       - wazuh-manager-queue:/var/wazuh-manager/queue
       - wazuh-manager-var-multigroups:/var/wazuh-manager/var/multigroups
-      - /home/svc-podman/container-data/wazuh/certs/root-ca.pem:/var/wazuh-manager/etc/certs/root-ca.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/wazuh.manager.pem:/var/wazuh-manager/etc/certs/manager.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/wazuh.manager-key.pem:/var/wazuh-manager/etc/certs/manager-key.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/root-ca.pem:/var/wazuh-manager/etc/certs/root-ca.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/wazuh.manager.pem:/var/wazuh-manager/etc/certs/manager.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/wazuh.manager-key.pem:/var/wazuh-manager/etc/certs/manager-key.pem:ro,z
     healthcheck:
-      test: ["CMD-SHELL", "curl -k -s -o /dev/null https://localhost:55000 || exit 1"]
+      test:
+        [
+          "CMD-SHELL",
+          "curl -k -s -o /dev/null https://localhost:55000 || exit 1",
+        ]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -98,7 +106,7 @@ services:
     ports:
       - 8443:5601
     environment:
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
       SERVER_PORT: 5601
       SERVER_HOST: 0.0.0.0
       OPENSEARCH_HOSTS: https://wazuh.indexer:9200
@@ -114,11 +122,20 @@ services:
       OPENSEARCH_SSL_CERTIFICATE_AUTHORITIES: /usr/share/wazuh-dashboard/config/certs/root-ca.pem
     volumes:
       - wazuh-dashboard-config:/usr/share/wazuh-dashboard/config
-      - /home/svc-podman/container-data/wazuh/certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/config/certs/dashboard.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/config/certs/dashboard-key.pem:ro,z
-      - /home/svc-podman/container-data/wazuh/certs/root-ca.pem:/usr/share/wazuh-dashboard/config/certs/root-ca.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/config/certs/dashboard.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/config/certs/dashboard-key.pem:ro,z
+      - /home/svc-podman/containers/data/wazuh/certs/root-ca.pem:/usr/share/wazuh-dashboard/config/certs/root-ca.pem:ro,z
     healthcheck:
-      test: ["CMD", "curl", "-k", "-s", "-o", "/dev/null", "https://localhost:5601/login"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-k",
+          "-s",
+          "-o",
+          "/dev/null",
+          "https://localhost:5601/login",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3

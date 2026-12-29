@@ -12,11 +12,11 @@ services:
     ports:
       - 9696:9696
     volumes:
-      - /home/svc-podman/container-data/prowlarr/config:/config:rw,Z
+      - /home/svc-podman/containers/data/prowlarr/config:/config:rw,Z
     environment:
       PUID: ${PODMAN_UID:?Set PODMAN_UID}
       PGID: ${PODMAN_GID:?Set PODMAN_GID}
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9696/"]
       interval: 30s

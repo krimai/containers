@@ -11,8 +11,8 @@ services:
     ports:
       - 5992:8081
     volumes:
-      - /home/svc-podman/container-data/metube:/downloads:rw,Z
+      - /home/svc-podman/containers/data/metube:/downloads:rw,Z
     environment:
       UID: ${PODMAN_UID:?Set PODMAN_UID}
       GID: ${PODMAN_GID:?Set PODMAN_GID}
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"

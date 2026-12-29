@@ -12,9 +12,9 @@ services:
     ports:
       - 8888:3000
     volumes:
-      - /home/svc-podman/container-data/networking-toolbox:/data:rw,Z
+      - /home/svc-podman/containers/data/networking-toolbox:/data:rw,Z
     environment:
-      TZ: 'America/Montreal'
+      TZ: "America/Montreal"
       PUID: ${PODMAN_UID:?Set PODMAN_UID}
       PGID: ${PODMAN_GID:?Set PODMAN_GID}
     healthcheck:

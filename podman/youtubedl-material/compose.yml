@@ -12,16 +12,16 @@ services:
     ports:
       - 8998:17442
     volumes:
-      - /home/svc-podman/container-data/youtubedl-material/appdata:/app/appdata:rw,Z
-      - /home/svc-podman/container-data/youtubedl-material/audio:/app/audio:rw,Z
-      - /home/svc-podman/container-data/youtubedl-material/video:/app/video:rw,Z
-      - /home/svc-podman/container-data/youtubedl-material/subscriptions:/app/subscriptions:rw,Z
-      - /home/svc-podman/container-data/youtubedl-material/users:/app/users:rw,Z
+      - /home/svc-podman/containers/data/youtubedl-material/appdata:/app/appdata:rw,Z
+      - /home/svc-podman/containers/data/youtubedl-material/audio:/app/audio:rw,Z
+      - /home/svc-podman/containers/data/youtubedl-material/video:/app/video:rw,Z
+      - /home/svc-podman/containers/data/youtubedl-material/subscriptions:/app/subscriptions:rw,Z
+      - /home/svc-podman/containers/data/youtubedl-material/users:/app/users:rw,Z
     environment:
       UID: ${PODMAN_UID:?Set PODMAN_UID}
       GID: ${PODMAN_GID:?Set PODMAN_GID}
-      TZ: 'America/Montreal'
-      ytdl_use_local_db: 'true'
+      TZ: "America/Montreal"
+      ytdl_use_local_db: "true"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:17442/"]
       interval: 30s

@@ -10,6 +10,6 @@ services:
     ports:
       - 5216:5216
     volumes:
-      - /home/svc-podman/container-data/myspeed:/myspeed/data:rw,Z
+      - /home/svc-podman/containers/data/myspeed:/myspeed/data:rw,Z
     environment:
       NODE_ENV: production

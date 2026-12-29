@@ -11,9 +11,9 @@ services:
       - 2892:8080
     volumes:
       - "${PODMAN_SOCKET:?Set PODMAN_SOCKET}:/var/run/docker.sock"
-      - /home/svc-podman/container-data/dozzle:/data:rw,Z
+      - /home/svc-podman/containers/data/dozzle:/data:rw,Z
     environment:
-     DOZZLE_AUTH_PROVIDER: simple
+      DOZZLE_AUTH_PROVIDER: simple
     healthcheck:
       test: ["CMD", "/dozzle", "healthcheck"]
       interval: 3s
