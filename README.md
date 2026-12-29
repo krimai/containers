@@ -1,225 +1,95 @@
 # Containers
 
-Ce dépôt contient une collection de stacks Docker Compose destinées à être déployées sur un NAS Synology via Portainer ou Docker Compose.
+Ce dépôt regroupe des stacks Compose pour le homelab :
 
-Le but du repo est de centraliser les services utiles pour un homelab simple et maintenable : observabilité, outils réseau, gestion de conteneurs, media, sécurité et services internes.
+- `docker/` : stacks Docker destinées principalement au Synology et à Portainer ;
+- `podman/` : variantes destinées à Podman rootless sur un hôte Linux.
 
-## Structure du dépôt
+Les variantes Podman, leurs variables d'environnement et leurs limites sont
+détaillées dans [podman/README.md](./podman/README.md). La documentation Wazuh,
+commune aux deux moteurs, se trouve dans
+[docker/wazuh/README.md](./docker/wazuh/README.md).
+
+## Organisation
 
 ```text
 containers/
-├── Makefile
-├── README.md
-├── .github/
-├── stacks/
-│   ├── adguard/
-│   ├── dashy/
-│   ├── dockhand/
-│   ├── dozzle/
-│   ├── gitea/
-│   ├── homeassistant/
-│   ├── homepage/
-│   ├── ittools/
-│   ├── jackett/
-│   ├── kavita/
-│   ├── metube/
-│   ├── myspeed/
-│   ├── networking-toolbox/
-│   ├── nginx-proxy-manager.hold/
-│   ├── omnitools/
-│   ├── portainer/
-│   ├── prowlarr/
-│   ├── qbittorent/
-│   ├── searxng/
-│   ├── semaphoreui/
-│   ├── speedtest/
-│   ├── speedtesttracker/
-│   ├── uptimekuma/
-│   ├── vaultwarden/
-│   ├── wallos/
-│   ├── watchtower/
-│   ├── wazuh/
-│   └── youtubedl-material/
-└── ...
+├── docker/
+│   └── <stack>/docker-compose.yml
+├── podman/
+│   ├── README.md
+│   └── <stack>/
+│       ├── compose.yml
+│       └── .env.example
+└── README.md
 ```
 
-## Vue d’ensemble des stacks
+Les fichiers Compose se trouvent sous `docker/<stack>/` et `podman/<stack>/`.
+Pour afficher les stacks disponibles :
 
-| Stack | Description | Accès principal | Notes |
-|---|---|---:|---|
-| AdGuard | Blocage DNS et contrôle du trafic | host network | `network_mode: host` |
-| Dashy | Dashboard personnel | `http://NAS:1114` |  |
-| Dockhand | Interface Docker simple | `http://NAS:3866` |  |
-| Dozzle | Logs Docker temps réel | `http://NAS:2892` |  |
-| Gitea | Forge Git autohébergée | `http://NAS:3030` | SSH sur `2222` |
-| Home Assistant | Domotique | host network | Service de maison connectée |
-| Homepage | Dashboard de services | `http://NAS:1113` |  |
-| IT-Tools | Outils pour devs | `http://NAS:5545` |  |
-| Jackett | Indexeurs torrents | `http://NAS:9117` |  |
-| Kavita | Lecture de livres / manga / comics | `http://NAS:5471` | `komf` sur `8085` |
-| MeTube | Téléchargement YouTube | `http://NAS:5992` |  |
-| MySpeed | Test de vitesse internet | `http://NAS:5216` |  |
-| Networking Toolbox | Outils réseau en web | `http://NAS:8888` |  |
-| nginx-proxy-manager.hold | Proxy inverse / TLS | `http://NAS:81` et `https://NAS:8443` | Dossier conservé en attente |
-| OmniTools | Outils utiles | `http://NAS:8678` |  |
-| Portainer | Gestion de conteneurs | hors repo | Dossier présent mais vide |
-| Prowlarr | Gestion indexeurs | `http://NAS:9696` |  |
-| qBittorrent | Client torrent | `http://NAS:9865` | Ports torrent `6881` |
-| SearXNG | Moteur de recherche privé | `http://NAS:5147` |  |
-| Semaphore UI | Interface Ansible / CI | `http://NAS:3000` | Base Postgres locale |
-| Speedtest | Test de vitesse réseau | `http://NAS:8004` |  |
-| Speedtest Tracker | Suivi de vitesse | `http://NAS:8080` |  |
-| Uptime Kuma | Monitoring | `http://NAS:3444` |  |
-| Vaultwarden | Mots de passe Bitwarden | `http://NAS:4080` |  |
-| Wallos | Suivi des abonnements | `http://NAS:3500` |  |
-| Watchtower | Mises à jour automatiques | `http://NAS:8081` |  |
-| Wazuh | SIEM / sécurité / monitoring | `https://NAS:8443` | Stack plus complète |
-| YouTubeDL-Material | Téléchargements médias | `http://NAS:8998` |  |
-
-## Services actifs et ports observés
-
-Les stacks sont configurées avec les ports suivants dans le dépôt :
-
-- `1113:3000` — Homepage
-- `1114:8080` — Dashy
-- `2892:8080` — Dozzle
-- `3030:3000` + `2222:22` — Gitea
-- `3866:3000` — Dockhand
-- `5147:8080` — SearXNG
-- `5216:5216` — MySpeed
-- `5471:5000` — Kavita
-- `5545:80` — IT-Tools
-- `5992:8081` — MeTube
-- `6881:6881` + `6881:6881/udp` + `9865:9865` — qBittorrent
-- `8004:3000` — Speedtest
-- `8080:80` — Speedtest Tracker
-- `8081:8080` — Watchtower
-- `8678:80` — OmniTools
-- `8888:3000` — Networking Toolbox
-- `9117:9117` — Jackett
-- `9696:9696` — Prowlarr
-- `3444:3001` — Uptime Kuma
-- `3500:80/tcp` — Wallos
-- `4080:4020` — Vaultwarden
-- `8998:17442` — YouTubeDL-Material
-- `9200:9200`, `1514:1514`, `1515:1515`, `514:514/udp`, `55000:55000`, `8443:5601` — Wazuh
-
-> Certaines stacks utilisent `network_mode: host` ou des ports non standards ; il faut toujours vérifier les besoins réseau avant un déploiement sur un environnement différent.
-
-## Prérequis
-
-- NAS Synology avec Docker ou Portainer installé
-- Accès au dossier de données Docker sur le NAS, typiquement `/volume1/docker/`
-- Un fuseau horaire cohérent (`America/Montreal` est utilisé dans les stacks)
-- Un réseau de type LAN / homelab stable
-- Les secrets sensibles doivent être gérés via variables d’environnement ou secrets externes
-
-## Répertoires de données attendus
-
-Les stacks utilisent généralement des montages du type :
-
-```text
-/volume1/docker/
-├── adguard/
-├── dashy/
-├── dockhand/
-├── dozzle/
-├── gitea/
-├── homepage/
-├── ittools/
-├── jackett/
-├── kavita/
-├── metube/
-├── myspeed/
-├── networking-toolbox/
-├── omnitools/
-├── prowlarr/
-├── qbittorent/
-├── searxng/
-├── semaphore/
-├── speedtest-tracker/
-├── uptimekuma/
-├── vaultwarden/
-├── wallos/
-├── watchtower/
-├── wazuh/
-└── youtubedl-material/
+```sh
+find docker -mindepth 2 -maxdepth 2 -name docker-compose.yml -print | sort
+find podman -mindepth 2 -maxdepth 2 -name compose.yml -print | sort
 ```
 
-## Déploiement avec Portainer
+Le Compose Docker de Portainer est vide. Le dossier
+`docker/nginx-proxy-manager.hold/` est conservé en attente et n'a pas
+d'équivalent Podman.
 
-### Méthode 1 : depuis le dépôt Git
+## Cibles et données persistantes
 
-1. Ouvrir Portainer
-2. Aller dans `Stacks` > `Add stack`
-3. Choisir `Repository`
-4. Saisir l’URL du dépôt GitHub :
-   `https://github.com/krimai/containers`
-5. Sélectionner la branche `main`
-6. Définir le chemin du compose :
-   `stacks/<nom-du-stack>/docker-compose.yml`
-7. Déployer le stack
-
-### Méthode 2 : copier-coller directement
-
-1. Ouvrir le fichier `docker-compose.yml` du bon stack
-2. Dans Portainer, aller dans `Stacks` > `Add stack` > `Web editor`
-3. Coller le contenu et lancer le déploiement
-
-## Variables d’environnement communes
-
-Les stacks utilisent des variables d’environnement standard, notamment :
-
-| Variable | Exemple | Description |
+| Moteur | Cible | Racine des montages de données |
 |---|---|---|
-| `TZ` | `America/Montreal` | Fuseau horaire |
-| `PUID` | `1027` | UID Synology habituel |
-| `PGID` | `100` | GID Synology habituel |
-| `INDEXER_PASSWORD` | `${INDEXER_PASSWORD}` | Mot de passe Wazuh / indexer |
-| `GITEA_SECRET_KEY` | `${GITEA_SECRET_KEY}` | Clé secrète Gitea |
-| `SEMAPHORE_ADMIN_PASSWORD` | `${SEMAPHORE_ADMIN_PASSWORD}` | Mot de passe Semaphore |
+| Docker | Synology / Portainer | `/volume1/docker/` |
+| Podman rootless | Hôte Podman | `/home/svc-podman/container-data/` |
 
-> Les secrets ne doivent pas être stockés en clair dans le dépôt. Préférer des variables d’environnement ou un secret manager.
+Les chemins et certaines options réseau diffèrent entre les deux variantes.
+Ne pas déployer une stack sur un moteur ou un hôte sans vérifier ses volumes,
+ports, permissions et dépendances.
 
-## Bonnes pratiques de sécurité
+### Particularités Podman rootless
 
-- Utiliser `no-new-privileges:true` lorsque c’est prévu dans les stacks
-- Ne pas utiliser `latest` si une version explicite est possible
-- Séparer les données des conteneurs dans des volumes persistants
-- Limiter les ports exposés au strict nécessaire
-- Vérifier les accès HTTP/HTTPS avant ouverture au monde extérieur
-- Garder les dépendances et services exploités sous un réseau maîtrisé
+- AdGuard publie le DNS sur le port hôte `5353` (TCP/UDP), et ses interfaces web
+  sur `3031`, `8082` et `8445`. Les clients DNS doivent pouvoir utiliser le
+  port non standard `5353`.
+- Wazuh publie son écoute Syslog UDP sur `5514` vers le port conteneur `514`.
+  Les équipements Syslog doivent être configurés pour `5514`.
+- Home Assistant et qBittorrent conservent le réseau hôte ; la découverte
+  locale peut être limitée selon l'hôte Podman, notamment sous WSL.
+- Les stacks qui montent l'API Podman nécessitent le socket rootless. L'accès à
+  ce socket permet au conteneur de contrôler les conteneurs de l'utilisateur.
 
-## Notes importantes
+Voir [podman/README.md](./podman/README.md) avant de déployer ces stacks.
 
-- Le dossier `stacks/portainer/` existe, mais son `docker-compose.yml` est vide. Le service Portainer doit donc être provisionné en dehors de ce repo ou ajouté ensuite.
-- Le dossier `stacks/nginx-proxy-manager.hold/` est conservé comme dossier hors service/archivé.
-- Certaines stacks exposent des services sur `host network` ou des ports non standard : vérifier le réseau cible avant déploiement.
-- Les stacks disposent de healthchecks et redémarrages pour la plupart des services, mais il faut toujours valider le comportement réel sur la cible.
+## Variables d'environnement et secrets
 
-## Validation recommandée
+Pour une stack avec `.env.example`, créer un `.env` local à partir du modèle et
+renseigner ses valeurs. Sous Podman, certaines stacks nécessitent aussi
+`PODMAN_UID` et `PODMAN_GID`, à obtenir avec `id -u` et `id -g` sur l'hôte cible.
+Les fichiers `.env` locaux sont ignorés par Git ; ne jamais y mettre de secrets
+dans un fichier suivi par le dépôt.
 
-Avant un déploiement réel sur Synology, il est conseillé de vérifier :
+Certaines anciennes définitions sous `docker/` contiennent encore des valeurs
+d'identification directement dans le Compose. Ne pas les recopier dans de
+nouvelles stacks ; les retirer et renouveler les identifiants concernés avant
+de publier ou partager ces configurations.
 
-1. Les ports n’entrent pas en conflit avec des services déjà présents
-2. Les chemins `/volume1/docker/...` existent et sont accessibles
-3. Les secrets nécessaires sont bien définis
-4. Les services dépendants sont démarrés dans le bon ordre
-5. Les ports web sont accessibles après démarrage du stack
+## Validation et déploiement
 
-## Commandes utiles
+Valider la configuration depuis la racine du dépôt. Chaque commande s'exécute
+dans le répertoire de la stack afin de charger son `.env` :
 
-```bash
-# Lister les stacks disponibles
-find stacks -maxdepth 2 -name docker-compose.yml | sort
-
-# Vérifier la syntaxe YAML
-yamllint .
-
-# Vérifier les fichiers Compose
-docker compose -f stacks/<nom-du-stack>/docker-compose.yml config
+```sh
+(cd docker/<stack> && docker compose -f docker-compose.yml config)
+(cd podman/<stack> && podman-compose -f compose.yml config)
 ```
 
----
+Après validation, déployer avec `docker compose up -d` ou
+`podman-compose -f compose.yml up -d` dans le répertoire correspondant.
 
-Ce dépôt sert de base de configuration et de référence pour un environnement homelab Docker/Portainer, avec une logique de stabilité, de persistance et de sécurité adaptée à Synology DSM.
+Vérifier également :
+
+1. l'existence des chemins de données et les droits d'accès ;
+2. l'absence de conflit sur les ports hôte ;
+3. la disponibilité des certificats et des secrets nécessaires ;
+4. l'état de santé réel des services après démarrage.

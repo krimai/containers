@@ -1,0 +1,24 @@
+services:
+  qbittorrent:
+    container_name: qBittorrent
+    image: ghcr.io/linuxserver/qbittorrent:latest
+    healthcheck:
+     test: curl -f http://localhost:9865/ || exit 1
+    mem_limit: 6g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    userns_mode: keep-id
+    network_mode: host
+    tty: true
+    restart: on-failure:5
+    volumes:
+      - /home/svc-podman/container-data/qbittorrent:/config:rw,Z
+      - /home/svc-podman/container-data/qbittorrent/downloads:/downloads:rw,Z
+    environment:
+     WEBUI_PORT: 9865
+     PUID: ${PODMAN_UID:?Set PODMAN_UID}
+     PGID: ${PODMAN_GID:?Set PODMAN_GID}
+     TZ: 'America/Montreal'
+
+     

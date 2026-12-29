@@ -1,0 +1,30 @@
+services:
+  kavita:
+    image: docker.io/jvmilazz0/kavita:latest
+    container_name: Kavita
+    hostname: kavita
+    mem_limit: 4g
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - 5471:5000
+    volumes:
+      - /home/svc-podman/container-data/kavita/config:/kavita/config:rw,Z
+      - /home/svc-podman/container-data/kavita/data:/manga:rw,Z
+    restart: on-failure:5
+
+  komf:
+    image: docker.io/sndxr/komf:latest
+    container_name: komf
+    restart: unless-stopped
+    depends_on:
+      - kavita
+    ports:
+      - 8085:8085
+    environment:
+      - KOMF_KAVITA_BASE_URI=http://kavita:5000
+      - KOMF_KAVITA_API_KEY=${KOMF_KAVITA_API_KEY:?Set KOMF_KAVITA_API_KEY}
+      - KOMF_LOG_LEVEL=INFO
+    volumes:
+      - /home/svc-podman/container-data/kavita/komf:/config:Z

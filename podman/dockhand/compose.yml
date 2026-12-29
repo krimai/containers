@@ -1,0 +1,10 @@
+services:
+  dockhand:
+    image: docker.io/fnsys/dockhand:latest
+    container_name: Dockhand
+    ports:
+      - 3866:3000
+    volumes:
+      - /home/svc-podman/container-data/dockhand:/app/data:rw,Z
+      - "${PODMAN_SOCKET:?Set PODMAN_SOCKET}:/var/run/docker.sock"
+    restart: always

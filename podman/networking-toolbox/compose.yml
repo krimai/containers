@@ -1,0 +1,25 @@
+services:
+  networking-toolbox:
+    image: docker.io/lissy93/networking-toolbox:latest
+    container_name: Networking-Toolbox
+    hostname: networking-toolbox
+    mem_limit: 512m
+    cpu_shares: 512
+    security_opt:
+      - no-new-privileges:true
+    userns_mode: keep-id
+    restart: on-failure:5
+    ports:
+      - 8888:3000
+    volumes:
+      - /home/svc-podman/container-data/networking-toolbox:/data:rw,Z
+    environment:
+      TZ: 'America/Montreal'
+      PUID: ${PODMAN_UID:?Set PODMAN_UID}
+      PGID: ${PODMAN_GID:?Set PODMAN_GID}
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

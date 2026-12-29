@@ -1,0 +1,22 @@
+services:
+  speedtest-tracker:
+    image: lscr.io/linuxserver/speedtest-tracker:latest
+    container_name: speedtest-tracker
+    userns_mode: keep-id
+    ports:
+      - "8080:80"
+    environment:
+      - PUID=${PODMAN_UID:?Set PODMAN_UID}
+      - PGID=${PODMAN_GID:?Set PODMAN_GID}
+      - TZ='America/Montreal'
+      - APP_KEY=${SPEEDTEST_TRACKER_APP_KEY:?Set SPEEDTEST_TRACKER_APP_KEY}
+      - APP_URL=http://localhost:8080
+      - DB_CONNECTION=sqlite
+      - SPEEDTEST_SCHEDULE=0 */3 * * *     # Test toutes les 3 heures
+      - DISPLAY_TIMEZONE='America/Montreal'
+      - PRUNE_RESULTS_OLDER_THAN=30
+      - APP_DEBUG=true
+    volumes:
+      - /home/svc-podman/container-data/speedtest-tracker:/config:Z
+      - /etc/localtime:/etc/localtime:ro  # Sync horloge Synology
+    restart: unless-stopped

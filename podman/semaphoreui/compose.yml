@@ -1,0 +1,37 @@
+services:
+  semaphore-postgres:
+    image: docker.io/postgres:16-alpine
+    restart: always
+    userns_mode: "keep-id:uid=999,gid=999"
+    ports:
+      - '5433:5432'
+    volumes:
+      - /home/svc-podman/container-data/semaphore/postgres:/var/lib/postgresql/data:Z
+    environment:
+      POSTGRES_USER: semaphore
+      POSTGRES_PASSWORD: ${SEMAPHORE_DB_PASSWORD:?Set SEMAPHORE_DB_PASSWORD}
+      POSTGRES_DB: semaphore
+      TZ: 'America/Montreal'
+
+
+  semaphore-ui:
+    image: docker.io/semaphoreui/semaphore:latest
+    restart: always
+    ports:
+      - '3000:3000'
+    volumes:
+      - /home/svc-podman/container-data/semaphore/data:/tmp/semaphore:Z
+    environment:
+      TZ: 'America/Montreal'
+      SEMAPHORE_DB_USER: semaphore
+      SEMAPHORE_DB_PASS: ${SEMAPHORE_DB_PASSWORD:?Set SEMAPHORE_DB_PASSWORD}
+      SEMAPHORE_DB_HOST: semaphore-postgres
+      SEMAPHORE_DB_PORT: 5432
+      SEMAPHORE_DB_DIALECT: postgres
+      SEMAPHORE_DB: semaphore
+      SEMAPHORE_ADMIN: admin
+      SEMAPHORE_ADMIN_NAME: admin
+      SEMAPHORE_ADMIN_EMAIL: ${SEMAPHORE_ADMIN_EMAIL:?Set SEMAPHORE_ADMIN_EMAIL}
+      SEMAPHORE_ADMIN_PASSWORD: ${SEMAPHORE_ADMIN_PASSWORD:?Set SEMAPHORE_ADMIN_PASSWORD}
+    depends_on:
+      - semaphore-postgres

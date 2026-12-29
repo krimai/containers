@@ -1,0 +1,25 @@
+services:
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: Prowlarr
+    hostname: prowlarr
+    mem_limit: 512m
+    cpu_shares: 768
+    security_opt:
+      - no-new-privileges:true
+    userns_mode: keep-id
+    restart: on-failure:5
+    ports:
+      - 9696:9696
+    volumes:
+      - /home/svc-podman/container-data/prowlarr/config:/config:rw,Z
+    environment:
+      PUID: ${PODMAN_UID:?Set PODMAN_UID}
+      PGID: ${PODMAN_GID:?Set PODMAN_GID}
+      TZ: 'America/Montreal'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9696/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

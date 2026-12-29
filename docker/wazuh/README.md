@@ -44,6 +44,20 @@ Cette stack déploie un nœud unique composé de 3 conteneurs :
 | `55000` | HTTPS | API REST Wazuh |
 | `9200` | HTTPS | API OpenSearch (interne, exposé optionnel) |
 
+### Variante Podman rootless
+
+La stack équivalente se trouve dans `podman/wazuh/compose.yml`. Les ports
+Dashboard, agents et API restent identiques. Pour Syslog UDP, le port hôte est
+`5514`, redirigé vers le port conteneur `514` : les équipements Syslog doivent
+donc viser le port `5514`. Ce décalage évite de publier un port privilégié
+depuis un conteneur rootless.
+
+Les certificats Podman doivent être placés dans
+`/home/svc-podman/container-data/wazuh/certs/`. Le modèle d'environnement est
+`podman/wazuh/.env.example`; les mots de passe doivent être renseignés dans un
+`.env` local, ignoré par Git. La documentation générale Podman est dans
+[`podman/README.md`](../../podman/README.md).
+
 ---
 
 ## Prérequis avant déploiement
@@ -65,11 +79,20 @@ sudo sysctl -p
 > [!WARNING]
 > Cette modification est perdue au redémarrage du NAS. La persister via un script de démarrage dans le **Gestionnaire des tâches** (tâche déclenchée au démarrage).
 
+La stack Podman a aussi besoin de cette valeur sur son hôte. Vérifier la
+configuration effective avec `sysctl -n vm.max_map_count`; la méthode de
+persistance dépend du système de l'hôte.
+
 ---
 
 ### 2. Générer les certificats SSL
 
-Wazuh utilise mTLS entre tous ses composants. Les certificats doivent être générés et placés dans `/volume1/docker/wazuh/certs/` **avant le premier démarrage**.
+Wazuh utilise mTLS entre tous ses composants. Les certificats doivent être
+générés avant le premier démarrage et placés dans le répertoire correspondant
+au moteur :
+
+- Docker : `/volume1/docker/wazuh/certs/`
+- Podman : `/home/svc-podman/container-data/wazuh/certs/`
 
 <details>
 <summary>Fichiers requis</summary>
@@ -103,6 +126,12 @@ docker run --rm \
   -v /tmp/certs.yml:/config/certs.yml \
   -v /volume1/docker/wazuh/certs:/certificates \
   wazuh/wazuh-certs-generator:latest
+
+# Variante Podman rootless
+podman run --rm \
+  -v /tmp/certs.yml:/config/certs.yml:ro,Z \
+  -v /home/svc-podman/container-data/wazuh/certs:/certificates:Z \
+  docker.io/wazuh/wazuh-certs-generator:latest
 ```
 
 > [!NOTE]
@@ -112,11 +141,15 @@ docker run --rm \
 
 ### 3. Configurer le fichier `.env`
 
+Depuis le répertoire de la stack choisie, copier son `.env.example` en `.env`
+et renseigner les valeurs :
+
 ```bash
 cp .env.example .env
 ```
 
-Éditer `.env` avec des mots de passe forts.
+Pour Podman, le modèle est `podman/wazuh/.env.example`. Éditer le `.env` local
+avec des mots de passe forts ; ne pas le committer.
 
 > [!IMPORTANT]
 > Les mots de passe doivent respecter : **8+ caractères, majuscule, minuscule, chiffre, caractère spécial**.
@@ -126,7 +159,9 @@ cp .env.example .env
 ## Déploiement
 
 ```bash
-docker compose up -d
+# Depuis la racine du dépôt :
+(cd docker/wazuh && docker compose up -d)
+(cd podman/wazuh && podman-compose -f compose.yml up -d)
 ```
 
 L'ordre de démarrage est géré automatiquement par les healthchecks :
@@ -141,8 +176,8 @@ L'ordre de démarrage est géré automatiquement par les healthchecks :
 
 | Service | URL | Identifiants |
 |---|---|---|
-| Dashboard | `https://<IP-NAS>:8443` | `admin` / `${INDEXER_PASSWORD}` |
-| API REST | `https://<IP-NAS>:55000` | `${API_USERNAME}` / `${API_PASSWORD}` |
+| Dashboard | `https://<IP-HOTE>:8443` | `admin` / `${INDEXER_PASSWORD}` |
+| API REST | `https://<IP-HOTE>:55000` | `${API_USERNAME}` / `${API_PASSWORD}` |
 
 > [!NOTE]
 > Le certificat est auto-signé par défaut — accepter l'exception de sécurité dans le navigateur.
@@ -154,12 +189,16 @@ L'ordre de démarrage est géré automatiquement par les healthchecks :
 Sur chaque machine à surveiller :
 
 ```bash
-# Ubuntu/Debian — pointer vers l'IP du NAS
-WAZUH_MANAGER=<IP-NAS> WAZUH_AGENT_NAME=<nom-machine> \
+# Ubuntu/Debian — pointer vers l'IP de l'hôte Wazuh
+WAZUH_MANAGER=<IP-HOTE> WAZUH_AGENT_NAME=<nom-machine> \
   bash <(curl -s https://packages.wazuh.com/4.x/unix/install-agent.sh)
 
 systemctl enable --now wazuh-agent
 ```
+
+Le port d'enrôlement `1515` et le port agent `1514/TCP` ne changent pas sous
+Podman. Seuls les appareils qui envoient du Syslog UDP doivent utiliser le port
+hôte `5514`.
 
 Documentation complète : https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html
 
@@ -175,7 +214,8 @@ Documentation complète : https://documentation.wazuh.com/current/installation-g
 | `wazuh-manager-logs` (named) | Logs du manager |
 | `wazuh-manager-queue` (named) | File d'événements |
 | `wazuh-dashboard-config` (named) | Configuration du dashboard |
-| `/volume1/docker/wazuh/certs/` (bind) | Certificats SSL (à créer manuellement) |
+| `/volume1/docker/wazuh/certs/` (bind Docker) | Certificats SSL (à créer manuellement) |
+| `/home/svc-podman/container-data/wazuh/certs/` (bind Podman) | Certificats SSL (à créer manuellement) |
 
 ---
 

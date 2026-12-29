@@ -1,0 +1,13 @@
+services:
+  searxng:
+    image: docker.io/searxng/searxng
+    container_name: SearXNG
+    mem_limit: 8g
+    cpu_shares: 2048
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - /home/svc-podman/container-data/searxng:/etc/searxng:rw,Z 
+    restart: on-failure:5
+    ports:
+      - 5147:8080

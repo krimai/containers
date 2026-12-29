@@ -1,0 +1,11 @@
+services:
+  omni-tools:
+    image: docker.io/iib0011/omni-tools:latest
+    container_name: omni-tools
+    restart: always
+    environment:
+      TZ: "America/Montreal"
+    ports:
+      - "${OMNI_TOOLS_PORT:-8678}:80"
+    security_opt:
+      - no-new-privileges:true
