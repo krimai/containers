@@ -1,0 +1,16 @@
+services:
+  it-tools:
+    image: docker.io/corentinth/it-tools:latest
+    container_name: it-tools
+    restart: always
+    environment:
+      TZ: "America/Montreal"
+    ports:
+      - "${IT_TOOLS_PORT:-5545}:80"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
