@@ -8,18 +8,13 @@ services:
     security_opt:
       - no-new-privileges:true
     userns_mode: keep-id
+    user: "0:0" # init en root du conteneur, puis bascule en PUID:PGID
     restart: on-failure:5
     ports:
-      - 9696:9696
+      - "9696:9696"
     volumes:
       - /home/svc-podman/containers/data/prowlarr/config:/config:rw,Z
     environment:
       PUID: ${PODMAN_UID:?Set PODMAN_UID}
       PGID: ${PODMAN_GID:?Set PODMAN_GID}
       TZ: "America/Montreal"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9696/"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 15s
