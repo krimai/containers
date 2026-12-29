@@ -2,8 +2,6 @@ services:
   openspeedtest:
     container_name: OpenSpeedTest
     image: docker.io/openspeedtest/latest
-    healthcheck:
-     test: curl -f http://localhost:3000/ || exit 1
     mem_limit: 4g
     cpu_shares: 768
     security_opt:
