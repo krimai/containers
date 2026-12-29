@@ -12,9 +12,10 @@ export PODMAN_SOCKET="${XDG_RUNTIME_DIR}/podman/podman.sock"
 ```
 
 Pour chaque stack avec un `.env.example`, créer un `.env` local à partir du
-modèle et renseigner les champs requis. Dans les stacks qui utilisent
-`PODMAN_UID` et `PODMAN_GID`, mettre les résultats de `id -u` et `id -g`
-exécutés sur l'hôte Podman.
+modèle et renseigner les champs requis. Les modèles des stacks qui utilisent
+`PODMAN_UID` et `PODMAN_GID` contiennent les identifiants de `svc-podman`
+(`315600006`) ; vérifier avec `id -u` et `id -g` sur l'hôte cible et adapter si
+l'identité change.
 
 Pour les stacks qui le montent, le socket API rootless doit être disponible à
 `PODMAN_SOCKET` (par exemple via `podman.socket` si systemd utilisateur est
