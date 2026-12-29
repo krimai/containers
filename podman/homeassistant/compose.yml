@@ -7,11 +7,6 @@ services:
     dns:
       - 21.21.21.2
       - 1.1.1.2
-    healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8123/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
     network_mode: host
     volumes:
       - /home/svc-podman/containers/data/homeassistant:/config:rw,Z # Sur SSD pour perf DB [web:23]
