@@ -1,6 +1,7 @@
 services:
   homeassistant:
     image: docker.io/homeassistant/home-assistant
+    mem_limit: 512m
     container_name: Home-Assistant
     security_opt:
       - no-new-privileges:true

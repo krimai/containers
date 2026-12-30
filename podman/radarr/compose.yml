@@ -1,6 +1,7 @@
 services:
   radarr:
     image: linuxserver/radarr:latest
+    mem_limit: 192m
     restart: on-failure:5
     ports:
       - "${RADARR_PORT:-7878}:7878/tcp"

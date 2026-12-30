@@ -1,6 +1,7 @@
 services:
   livebook:
     image: ghcr.io/livebook-dev/livebook:latest
+    mem_limit: 384m
     restart: on-failure:5
     ports:
       - "${LIVEBOOK_PORT:-8590}:8080"

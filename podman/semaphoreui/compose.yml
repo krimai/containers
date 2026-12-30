@@ -1,6 +1,7 @@
 services:
   semaphore-postgres:
     image: docker.io/postgres:16-alpine
+    mem_limit: 128m
     restart: on-failure:5
     userns_mode: "keep-id:uid=999,gid=999"
     ports:
@@ -15,6 +16,7 @@ services:
 
   semaphore-ui:
     image: docker.io/semaphoreui/semaphore:latest
+    mem_limit: 192m
     restart: on-failure:5
     ports:
       - "${SEMAPHORE_UI_PORT:-3000}:3000"

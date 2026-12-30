@@ -1,6 +1,7 @@
 services:
   lidarr:
     image: linuxserver/lidarr:latest
+    mem_limit: 192m
     restart: on-failure:5
     ports:
       - "${LIDARR_PORT:-8686}:8686/tcp"

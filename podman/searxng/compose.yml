@@ -2,7 +2,7 @@ services:
   searxng:
     image: docker.io/searxng/searxng:${SEARXNG_VERSION:-latest}
     container_name: SearXNG
-    mem_limit: 8g
+    mem_limit: 512m
     security_opt:
       - no-new-privileges:true
     environment:

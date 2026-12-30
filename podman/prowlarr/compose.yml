@@ -3,7 +3,7 @@ services:
     image: lscr.io/linuxserver/prowlarr:latest
     container_name: Prowlarr
     hostname: prowlarr
-    mem_limit: 512m
+    mem_limit: 192m
     security_opt:
       - no-new-privileges:true
     userns_mode: keep-id

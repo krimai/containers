@@ -6,6 +6,12 @@ Tous les services définissent le fuseau horaire `America/Montreal`.
 Le panorama des stacks Docker et Podman est dans le
 [README racine](../README.md).
 
+Hors Wazuh, les plafonds `mem_limit` totalisent 7 GiB pour un hôte de 8 GiB,
+laissant environ 1 GiB à l'hôte. Ce sont des plafonds par conteneur, pas un
+quota global : surveiller l'utilisation réelle et les redémarrages mémoire.
+Wazuh n'est pas inclus dans ce budget et ne doit pas tourner avec les autres
+stacks avant son retrait.
+
 Avant validation ou déploiement, dans le shell de l'utilisateur Podman :
 
 ```sh

@@ -1,6 +1,7 @@
 services:
   it-tools:
     image: docker.io/corentinth/it-tools:latest
+    mem_limit: 128m
     container_name: it-tools
     restart: on-failure:5
     environment:

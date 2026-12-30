@@ -1,6 +1,7 @@
 services:
   tinymediamanager:
     image: tinymediamanager/tinymediamanager:latest
+    mem_limit: 384m
     container_name: tinymediamanager
     environment:
       - USER_ID=${PODMAN_UID:?Set PODMAN_UID}

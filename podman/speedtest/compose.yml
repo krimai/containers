@@ -2,9 +2,9 @@ services:
   openspeedtest:
     container_name: OpenSpeedTest
     image: docker.io/openspeedtest/latest
+    mem_limit: 128m
     environment:
       TZ: "America/Montreal"
-    mem_limit: 4g
     security_opt:
       - no-new-privileges:true
     restart: on-failure:5

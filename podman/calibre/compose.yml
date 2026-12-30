@@ -1,6 +1,7 @@
 services:
   calibre:
     image: linuxserver/calibre:latest
+    mem_limit: 192m
     restart: on-failure:5
     ports:
       - "${CALIBRE_WEB_PORT:-8080}:8080/tcp"

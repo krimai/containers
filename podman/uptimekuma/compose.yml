@@ -3,7 +3,7 @@ services:
     image: docker.io/louislam/uptime-kuma:2
     container_name: Uptime-Kuma
     hostname: uptimekuma
-    mem_limit: 4g
+    mem_limit: 192m
     ports:
       - "${UPTIMEKUMA_PORT:-3444}:3001"
     #cap_add:

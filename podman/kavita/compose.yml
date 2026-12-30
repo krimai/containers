@@ -3,7 +3,7 @@ services:
     image: docker.io/jvmilazz0/kavita:latest
     container_name: Kavita
     hostname: kavita
-    mem_limit: 4g
+    mem_limit: 512m
     security_opt:
       - no-new-privileges:true
     environment:
@@ -17,6 +17,7 @@ services:
 
   komf:
     image: docker.io/sndxr/komf:latest
+    mem_limit: 192m
     container_name: komf
     restart: on-failure:5
     depends_on:

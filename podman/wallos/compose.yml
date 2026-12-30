@@ -2,6 +2,7 @@ services:
   wallos:
     container_name: wallos
     image: docker.io/bellamy/wallos:latest
+    mem_limit: 192m
     ports:
       - "${WALLOS_PORT:-3500}:80/tcp"
     environment:

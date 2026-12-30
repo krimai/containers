@@ -1,6 +1,7 @@
 services:
   obsidian:
     image: linuxserver/obsidian:latest
+    mem_limit: 192m
     restart: on-failure:5
     ports:
       - "${OBSIDIAN_WEB_PORT:-3000}:3000/tcp"

@@ -2,6 +2,7 @@ services:
   myspeed:
     container_name: MySpeed
     image: docker.io/germannewsmaker/myspeed:latest
+    mem_limit: 128m
     environment:
       TZ: "America/Montreal"
     security_opt:

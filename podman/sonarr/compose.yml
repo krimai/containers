@@ -1,6 +1,7 @@
 services:
   sonarr:
     image: linuxserver/sonarr:latest
+    mem_limit: 192m
     restart: on-failure:5
     ports:
       - "${SONARR_PORT:-8989}:8989/tcp"

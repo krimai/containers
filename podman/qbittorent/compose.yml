@@ -2,7 +2,7 @@ services:
   qbittorrent:
     container_name: qBittorrent
     image: ghcr.io/linuxserver/qbittorrent:latest
-    mem_limit: 6g
+    mem_limit: 512m
     security_opt:
       - no-new-privileges:true
     userns_mode: keep-id

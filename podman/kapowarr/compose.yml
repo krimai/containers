@@ -2,6 +2,7 @@ services:
   kapowarr:
     container_name: kapowarr
     image: mrcas/kapowarr:latest
+    mem_limit: 192m
     restart: on-failure:5
     security_opt:
       - no-new-privileges:true
