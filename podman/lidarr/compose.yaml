@@ -1,0 +1,14 @@
+services:
+  lidarr:
+    image: linuxserver/lidarr:latest
+    restart: unless-stopped
+    ports:
+      - "8686:8686/tcp"
+    volumes:
+      - /srv/lsio/lidarr/config:/config
+      - /srv/lsio/lidarr/music:/music
+      - /srv/lsio/lidarr/downloads:/downloads
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC

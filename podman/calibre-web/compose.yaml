@@ -1,0 +1,15 @@
+services:
+  calibre-web:
+    image: linuxserver/calibre-web:latest
+    restart: unless-stopped
+    ports:
+      - "8083:8083/tcp"
+    volumes:
+      - /srv/lsio/calibre-web/config:/config
+      - /srv/lsio/calibre-web/books:/books
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - DOCKER_MODS=linuxserver/mods:universal-calibre
+      - OAUTHLIB_RELAX_TOKEN_SCOPE=1

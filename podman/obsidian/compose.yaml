@@ -1,0 +1,13 @@
+services:
+  obsidian:
+    image: linuxserver/obsidian:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000/tcp"
+      - "3001:3001/tcp"
+    volumes:
+      - "/home/svc-podman/containers/data/obsidian/config:/config:rw,Z"
+    environment:
+      UID: ${PODMAN_UID:?Set PODMAN_UID}
+      GID: ${PODMAN_GID:?Set PODMAN_GID}
+      TZ: "America/Montreal"
