@@ -8,7 +8,7 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - 5471:5000
+      - "${KAVITA_PORT:-5471}:5000"
     volumes:
       - /home/svc-podman/containers/data/kavita/config:/kavita/config:rw,Z
       - /home/svc-podman/containers/data/kavita/data:/manga:rw,Z
@@ -21,7 +21,7 @@ services:
     depends_on:
       - kavita
     ports:
-      - 8085:8085
+      - "${KOMF_PORT:-8085}:8085"
     environment:
       - KOMF_KAVITA_BASE_URI=http://kavita:5000
       - KOMF_KAVITA_API_KEY=${KOMF_KAVITA_API_KEY:?Set KOMF_KAVITA_API_KEY}

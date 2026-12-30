@@ -1,7 +1,7 @@
 # Stacks Podman
 
-Les stacks de ce répertoire ciblent Podman rootless. Leurs volumes persistants
-sont sous `/home/svc-podman/container-data`.
+Les stacks de ce répertoire ciblent Podman rootless. Les données persistantes
+sont généralement stockées sous `/home/svc-podman/containers/data`.
 Le panorama des stacks Docker et Podman est dans le
 [README racine](../README.md).
 
@@ -11,20 +11,20 @@ Avant validation ou déploiement, dans le shell de l'utilisateur Podman :
 export PODMAN_SOCKET="${XDG_RUNTIME_DIR}/podman/podman.sock"
 ```
 
-Pour chaque stack avec un `.env.example`, créer un `.env` local à partir du
-modèle et renseigner les champs requis. Les modèles des stacks qui utilisent
-`PODMAN_UID` et `PODMAN_GID` contiennent les identifiants de `svc-podman`
-(`315600006`) ; vérifier avec `id -u` et `id -g` sur l'hôte cible et adapter si
-l'identité change.
+Chaque stack a son propre `.env`, qui regroupe les ports et les variables
+propres aux conteneurs. Les stacks utilisant `PODMAN_UID` et `PODMAN_GID` sont
+configurées avec les identifiants de `svc-podman` (`315600006`) ; vérifier avec
+`id -u` et `id -g` sur l'hôte cible et adapter si l'identité change.
 
 Pour les stacks qui le montent, le socket API rootless doit être disponible à
 `PODMAN_SOCKET` (par exemple via `podman.socket` si systemd utilisateur est
 disponible). Ces stacks donnent au conteneur l'accès à l'API Podman, qui permet
 de contrôler les conteneurs de l'utilisateur.
 
-Les fichiers `.env` sont ignorés par Git. Ne pas déployer avec des valeurs
-vides ou d'exemple. Une stack peut combiner les secrets et les identifiants
-Podman dans le même `.env`.
+Les nouveaux fichiers `.env` sont ignorés par Git. Dix `.env` étaient déjà
+suivis par Git avant cette uniformisation ; ils restent suivis et ne doivent
+contenir aucun secret. Les secrets requis laissés vides doivent être complétés
+localement avant validation ou déploiement.
 
 Lancer les commandes depuis le répertoire de la stack afin que son fichier
 `.env` soit chargé :
@@ -36,18 +36,18 @@ podman-compose -f compose.yml config
 podman-compose -f compose.yml up -d
 ```
 
-Les ports hôte AdGuard DNS et Wazuh UDP sont décalés respectivement vers
-`5353` et `5514`, car un processus rootless ne peut généralement pas publier
-les ports privilégiés `53` et `514`. Les clients concernés doivent être
-configurés en conséquence.
+Wazuh publie son Syslog UDP sur le port hôte `5514` vers le port conteneur
+`514`, car un processus rootless ne peut généralement pas publier le port
+privilégié `514`. Les clients Syslog concernés doivent utiliser `5514`.
 
 La stack Wazuh nécessite aussi les certificats attendus dans
-`/home/svc-podman/container-data/wazuh/certs`.
+`/home/svc-podman/containers/data/wazuh/certs`.
 
 Home Assistant et qBittorrent conservent le réseau hôte pour préserver leurs
 comportements réseau ; la découverte locale peut dépendre de l'hôte Podman et
 ne pas fonctionner sous WSL.
 
-La stack `nginx-proxy-manager.hold` n'est pas convertie. La source Docker de
-Portainer est vide et ne fournit donc pas de configuration à convertir.
-Les fichiers Compose ont été validés, mais aucun conteneur n'a été déployé.
+Toutes les stacks utilisent maintenant le fichier `compose.yml`. Les valeurs
+de ports sont surchargées par des variables du `.env`; certaines stacks
+nécessitent également `PODMAN_UID` et `PODMAN_GID`. Les fichiers Compose ont
+été validés, mais aucun conteneur n'a été déployé.

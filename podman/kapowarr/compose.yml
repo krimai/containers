@@ -14,7 +14,7 @@ services:
       - "/home/svc-podman/containers/data/kapowarr/comics:/comics:rw,Z"
       - /etc/localtime:/etc/localtime:ro
     ports:
-      - "5656:5656"
+      - "${KAPOWARR_PORT:-5656}:5656"
 
 volumes:
   kapowarr-db:

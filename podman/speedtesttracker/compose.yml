@@ -4,13 +4,13 @@ services:
     container_name: speedtest-tracker
     userns_mode: keep-id
     ports:
-      - "8080:80"
+      - "${SPEEDTEST_TRACKER_PORT:-8080}:80"
     environment:
       - PUID=${PODMAN_UID:?Set PODMAN_UID}
       - PGID=${PODMAN_GID:?Set PODMAN_GID}
       - TZ='America/Montreal'
       - APP_KEY=${SPEEDTEST_TRACKER_APP_KEY:?Set SPEEDTEST_TRACKER_APP_KEY}
-      - APP_URL=http://localhost:8080
+      - APP_URL=${SPEEDTEST_TRACKER_APP_URL:-http://localhost:8080}
       - DB_CONNECTION=sqlite
       - SPEEDTEST_SCHEDULE=0 */3 * * * # Test toutes les 3 heures
       - DISPLAY_TIMEZONE="America/Montreal"

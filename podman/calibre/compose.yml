@@ -1,0 +1,16 @@
+services:
+  calibre:
+    image: linuxserver/calibre:latest
+    restart: unless-stopped
+    ports:
+      - "${CALIBRE_WEB_PORT:-8080}:8080/tcp"
+      - "${CALIBRE_HTTPS_PORT:-8181}:8181/tcp"
+      - "${CALIBRE_CONTENT_PORT:-8081}:8081/tcp"
+    volumes:
+      - /srv/lsio/calibre/config:/config
+    environment:
+      - "PUID=${PODMAN_UID:?Set PODMAN_UID}"
+      - "PGID=${PODMAN_GID:?Set PODMAN_GID}"
+      - TZ=Etc/UTC
+      - "PASSWORD=${CALIBRE_PASSWORD:-}"
+      - "CLI_ARGS=${CALIBRE_CLI_ARGS:-}"

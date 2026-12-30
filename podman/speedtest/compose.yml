@@ -8,6 +8,6 @@ services:
       - no-new-privileges:true
     restart: on-failure:5
     ports:
-      - 8004:3000
+      - "${SPEEDTEST_PORT:-8004}:3000"
     tmpfs:
       - /run:rw,mode=1777

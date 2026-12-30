@@ -4,7 +4,7 @@ services:
     restart: always
     userns_mode: "keep-id:uid=999,gid=999"
     ports:
-      - "5433:5432"
+      - "${SEMAPHORE_DB_HOST_PORT:-5433}:5432"
     volumes:
       - /home/svc-podman/containers/data/semaphore/postgres:/var/lib/postgresql/data:Z
     environment:
@@ -17,7 +17,7 @@ services:
     image: docker.io/semaphoreui/semaphore:latest
     restart: always
     ports:
-      - "3000:3000"
+      - "${SEMAPHORE_UI_PORT:-3000}:3000"
     volumes:
       - /home/svc-podman/containers/data/semaphore/data:/tmp/semaphore:Z
     environment:

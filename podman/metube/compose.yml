@@ -9,7 +9,7 @@ services:
     userns_mode: keep-id
     restart: on-failure:5
     ports:
-      - 5992:8081
+      - "${METUBE_PORT:-5992}:8081"
     volumes:
       - /home/svc-podman/containers/data/metube:/downloads:rw,Z
     environment:

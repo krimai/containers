@@ -3,17 +3,17 @@ services:
     image: tinymediamanager/tinymediamanager:latest
     container_name: tinymediamanager
     environment:
-      - USER_ID=1000
-      - GROUP_ID=100
+      - USER_ID=${PODMAN_UID:?Set PODMAN_UID}
+      - GROUP_ID=${PODMAN_GID:?Set PODMAN_GID}
       - ALLOW_DIRECT_VNC=true
       - LC_ALL=en_US.UTF-8 # force UTF8
       - LANG=en_US.UTF-8 # force UTF8
-      - PASSWORD=tinymediamanager
+      - PASSWORD=${TMM_PASSWORD:?Set TMM_PASSWORD}
     volumes:
       - /portainer/Files/AppData/Config/tinemediamanager/data:/data
       - /portainer/movies:/media/movies
       - /portainer/tvshows:/media/tvshows
     ports:
-      - 5900:5900 # VNC port
-      - 4000:4000 # Webinterface
+      - ${TMM_VNC_PORT:-5900}:5900 # VNC port
+      - ${TMM_WEB_PORT:-4000}:4000 # Webinterface
     restart: unless-stopped

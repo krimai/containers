@@ -11,7 +11,7 @@ services:
     user: "0:0" # init en root du conteneur, puis bascule en PUID:PGID
     restart: on-failure:5
     ports:
-      - "9696:9696"
+      - "${PROWLARR_PORT:-9696}:9696"
     volumes:
       - /home/svc-podman/containers/data/prowlarr/config:/config:rw,Z
     environment:

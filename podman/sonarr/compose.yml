@@ -3,12 +3,12 @@ services:
     image: linuxserver/sonarr:latest
     restart: unless-stopped
     ports:
-      - "8989:8989/tcp"
+      - "${SONARR_PORT:-8989}:8989/tcp"
     volumes:
       - /srv/lsio/sonarr/config:/config
       - /srv/lsio/sonarr/tv:/tv
       - /srv/lsio/sonarr/downloads:/downloads
     environment:
-      - PUID=1000
-      - PGID=1000
+      - "PUID=${PODMAN_UID:?Set PODMAN_UID}"
+      - "PGID=${PODMAN_GID:?Set PODMAN_GID}"
       - TZ=Etc/UTC

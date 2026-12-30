@@ -20,7 +20,7 @@ containers/
 │   ├── README.md
 │   └── <stack>/
 │       ├── compose.yml
-│       └── .env.example
+│       └── .env
 └── README.md
 ```
 
@@ -41,7 +41,7 @@ d'équivalent Podman.
 | Moteur | Cible | Racine des montages de données |
 |---|---|---|
 | Docker | Synology / Portainer | `/volume1/docker/` |
-| Podman rootless | Hôte Podman | `/home/svc-podman/container-data/` |
+| Podman rootless | Hôte Podman | `/home/svc-podman/containers/data/` |
 
 Les chemins et certaines options réseau diffèrent entre les deux variantes.
 Ne pas déployer une stack sur un moteur ou un hôte sans vérifier ses volumes,
@@ -49,9 +49,6 @@ ports, permissions et dépendances.
 
 ### Particularités Podman rootless
 
-- AdGuard publie le DNS sur le port hôte `5353` (TCP/UDP), et ses interfaces web
-  sur `3031`, `8082` et `8445`. Les clients DNS doivent pouvoir utiliser le
-  port non standard `5353`.
 - Wazuh publie son écoute Syslog UDP sur `5514` vers le port conteneur `514`.
   Les équipements Syslog doivent être configurés pour `5514`.
 - Home Assistant et qBittorrent conservent le réseau hôte ; la découverte
@@ -63,11 +60,12 @@ Voir [podman/README.md](./podman/README.md) avant de déployer ces stacks.
 
 ## Variables d'environnement et secrets
 
-Pour une stack avec `.env.example`, créer un `.env` local à partir du modèle et
-renseigner ses valeurs. Sous Podman, certaines stacks nécessitent aussi
-`PODMAN_UID` et `PODMAN_GID`, à obtenir avec `id -u` et `id -g` sur l'hôte cible.
-Les fichiers `.env` locaux sont ignorés par Git ; ne jamais y mettre de secrets
-dans un fichier suivi par le dépôt.
+Chaque stack Podman dispose d'un `.env` local pour ses ports et les variables
+propres aux conteneurs. Les nouveaux fichiers sont ignorés par Git. Dix `.env`
+étaient déjà suivis par Git et le restent ; ne pas y ajouter de secrets.
+Certaines stacks utilisent `PODMAN_UID` et `PODMAN_GID`, à vérifier avec
+`id -u` et `id -g` sur l'hôte cible. Les secrets requis doivent être complétés
+localement et ne jamais être ajoutés à un fichier suivi par le dépôt.
 
 Certaines anciennes définitions sous `docker/` contiennent encore des valeurs
 d'identification directement dans le Compose. Ne pas les recopier dans de

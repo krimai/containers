@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     ports:
       - "${LIVEBOOK_PORT:-8590}:8080"
-      - "8591:8591"
+      - "${LIVEBOOK_IFRAME_HOST_PORT:-8591}:8591"
     environment:
       LIVEBOOK_PASSWORD: ${LIVEBOOK_PASSWORD:?Set a password of 12 or more characters}
       LIVEBOOK_SECRET_KEY_BASE: ${LIVEBOOK_SECRET_KEY_BASE:?Set a secret key}

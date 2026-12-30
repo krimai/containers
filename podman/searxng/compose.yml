@@ -10,4 +10,4 @@ services:
       - /home/svc-podman/containers/data/searxng:/etc/searxng:rw,Z
     restart: on-failure:5
     ports:
-      - ${SEARXNG_PORT:-5147}:8080
+      - "${SEARXNG_PORT:-5147}:8080"

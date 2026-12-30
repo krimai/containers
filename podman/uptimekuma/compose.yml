@@ -5,7 +5,7 @@ services:
     hostname: uptimekuma
     mem_limit: 4g
     ports:
-      - 3444:3001
+      - "${UPTIMEKUMA_PORT:-3444}:3001"
     #cap_add:
     #  - NET_RAW # sondes ping
     security_opt:
