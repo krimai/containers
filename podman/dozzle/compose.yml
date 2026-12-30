@@ -14,6 +14,7 @@ services:
       - /home/svc-podman/containers/data/dozzle:/data:rw,Z
     environment:
       DOZZLE_AUTH_PROVIDER: simple
+      TZ: "America/Montreal"
     healthcheck:
       test: ["CMD", "/dozzle", "healthcheck"]
       interval: 3s

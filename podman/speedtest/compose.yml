@@ -2,6 +2,8 @@ services:
   openspeedtest:
     container_name: OpenSpeedTest
     image: docker.io/openspeedtest/latest
+    environment:
+      TZ: "America/Montreal"
     mem_limit: 4g
     cpu_shares: 768
     security_opt:

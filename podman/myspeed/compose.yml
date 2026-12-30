@@ -2,6 +2,8 @@ services:
   myspeed:
     container_name: MySpeed
     image: docker.io/germannewsmaker/myspeed:latest
+    environment:
+      TZ: "America/Montreal"
     security_opt:
       - no-new-privileges:true
     restart: on-failure:5

@@ -2,7 +2,7 @@ services:
   omni-tools:
     image: docker.io/iib0011/omni-tools:latest
     container_name: omni-tools
-    restart: always
+    restart: on-failure:5
     environment:
       TZ: "America/Montreal"
     ports:

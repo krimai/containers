@@ -1,11 +1,12 @@
 services:
   livebook:
     image: ghcr.io/livebook-dev/livebook:latest
-    restart: unless-stopped
+    restart: on-failure:5
     ports:
       - "${LIVEBOOK_PORT:-8590}:8080"
       - "${LIVEBOOK_IFRAME_HOST_PORT:-8591}:8591"
     environment:
+      TZ: "America/Montreal"
       LIVEBOOK_PASSWORD: ${LIVEBOOK_PASSWORD:?Set a password of 12 or more characters}
       LIVEBOOK_SECRET_KEY_BASE: ${LIVEBOOK_SECRET_KEY_BASE:?Set a secret key}
       LIVEBOOK_IFRAME_PORT: "8591"

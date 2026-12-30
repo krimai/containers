@@ -2,17 +2,17 @@ services:
   kapowarr:
     container_name: kapowarr
     image: mrcas/kapowarr:latest
-    restart: unless-stopped
+    restart: on-failure:5
     security_opt:
       - no-new-privileges:true
     environment:
       UID: ${PODMAN_UID:?Set PODMAN_UID}
       GID: ${PODMAN_GID:?Set PODMAN_GID}
+      TZ: "America/Montreal"
     volumes:
       - "kapowarr-db:/app/db"
       - "/home/svc-podman/containers/data/kapowarr/downloads:/app/temp_downloads:rw,Z"
       - "/home/svc-podman/containers/data/kapowarr/comics:/comics:rw,Z"
-      - /etc/localtime:/etc/localtime:ro
     ports:
       - "${KAPOWARR_PORT:-5656}:5656"
 

@@ -1,7 +1,7 @@
 services:
   calibre-web:
     image: linuxserver/calibre-web:latest
-    restart: unless-stopped
+    restart: on-failure:5
     ports:
       - "${CALIBRE_WEB_PORT:-8083}:8083/tcp"
     volumes:
@@ -10,6 +10,6 @@ services:
     environment:
       - "PUID=${PODMAN_UID:?Set PODMAN_UID}"
       - "PGID=${PODMAN_GID:?Set PODMAN_GID}"
-      - TZ=Etc/UTC
+      - TZ=America/Montreal
       - DOCKER_MODS=linuxserver/mods:universal-calibre
       - OAUTHLIB_RELAX_TOKEN_SCOPE=1

@@ -10,4 +10,4 @@ services:
     volumes:
       - "/home/svc-podman/containers/data/wallos/db:/var/www/html/db:Z"
       - "/home/svc-podman/containers/data/wallos/logos:/var/www/html/images/uploads/logos:Z"
-    restart: unless-stopped
+    restart: on-failure:5

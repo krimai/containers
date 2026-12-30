@@ -7,6 +7,8 @@ services:
     cpu_shares: 768
     security_opt:
       - no-new-privileges:true
+    environment:
+      TZ: "America/Montreal"
     ports:
       - "${KAVITA_PORT:-5471}:5000"
     volumes:
@@ -17,12 +19,13 @@ services:
   komf:
     image: docker.io/sndxr/komf:latest
     container_name: komf
-    restart: unless-stopped
+    restart: on-failure:5
     depends_on:
       - kavita
     ports:
       - "${KOMF_PORT:-8085}:8085"
     environment:
+      - TZ=America/Montreal
       - KOMF_KAVITA_BASE_URI=http://kavita:5000
       - KOMF_KAVITA_API_KEY=${KOMF_KAVITA_API_KEY:?Set KOMF_KAVITA_API_KEY}
       - KOMF_LOG_LEVEL=INFO

@@ -8,7 +8,7 @@ services:
     environment:
       - PUID=${PODMAN_UID:?Set PODMAN_UID}
       - PGID=${PODMAN_GID:?Set PODMAN_GID}
-      - TZ='America/Montreal'
+      - TZ=America/Montreal
       - APP_KEY=${SPEEDTEST_TRACKER_APP_KEY:?Set SPEEDTEST_TRACKER_APP_KEY}
       - APP_URL=${SPEEDTEST_TRACKER_APP_URL:-http://localhost:8080}
       - DB_CONNECTION=sqlite
@@ -18,5 +18,4 @@ services:
       - APP_DEBUG=true
     volumes:
       - /home/svc-podman/containers/data/speedtest-tracker:/config:Z
-      - /etc/localtime:/etc/localtime:ro # Sync horloge Synology
-    restart: unless-stopped
+    restart: on-failure:5

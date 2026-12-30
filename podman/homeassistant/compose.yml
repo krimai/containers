@@ -10,7 +10,6 @@ services:
     network_mode: host
     volumes:
       - /home/svc-podman/containers/data/homeassistant:/config:rw,Z # Sur SSD pour perf DB [web:23]
-      - /etc/localtime:/etc/localtime:ro
     environment:
       TZ: "America/Montreal" # Adapté à votre localisation Montréal [web:15]
-    restart: unless-stopped # Plus robuste que on-failure pour prod
+    restart: on-failure:5

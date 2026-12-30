@@ -6,6 +6,8 @@ services:
     cpu_shares: 2048
     security_opt:
       - no-new-privileges:true
+    environment:
+      TZ: "America/Montreal"
     volumes:
       - /home/svc-podman/containers/data/searxng:/etc/searxng:rw,Z
     restart: on-failure:5

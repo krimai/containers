@@ -2,7 +2,7 @@ services:
   it-tools:
     image: docker.io/corentinth/it-tools:latest
     container_name: it-tools
-    restart: always
+    restart: on-failure:5
     environment:
       TZ: "America/Montreal"
     ports:

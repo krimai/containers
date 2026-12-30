@@ -1,7 +1,7 @@
 services:
   radarr:
     image: linuxserver/radarr:latest
-    restart: unless-stopped
+    restart: on-failure:5
     ports:
       - "${RADARR_PORT:-7878}:7878/tcp"
     volumes:
@@ -11,4 +11,4 @@ services:
     environment:
       - "PUID=${PODMAN_UID:?Set PODMAN_UID}"
       - "PGID=${PODMAN_GID:?Set PODMAN_GID}"
-      - TZ=Etc/UTC
+      - TZ=America/Montreal

@@ -2,6 +2,7 @@
 
 Les stacks de ce répertoire ciblent Podman rootless. Les données persistantes
 sont généralement stockées sous `/home/svc-podman/containers/data`.
+Tous les services définissent le fuseau horaire `America/Montreal`.
 Le panorama des stacks Docker et Podman est dans le
 [README racine](../README.md).
 

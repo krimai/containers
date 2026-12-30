@@ -1,7 +1,7 @@
 services:
   obsidian:
     image: linuxserver/obsidian:latest
-    restart: unless-stopped
+    restart: on-failure:5
     ports:
       - "${OBSIDIAN_WEB_PORT:-3000}:3000/tcp"
       - "${OBSIDIAN_HTTPS_PORT:-3001}:3001/tcp"
