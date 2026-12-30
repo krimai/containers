@@ -3,7 +3,6 @@ services:
     container_name: Dozzle
     image: docker.io/amir20/dozzle:latest
     mem_limit: 3g
-    cpu_shares: 768
     security_opt:
       - no-new-privileges:true
     restart: on-failure:5

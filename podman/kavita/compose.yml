@@ -4,7 +4,6 @@ services:
     container_name: Kavita
     hostname: kavita
     mem_limit: 4g
-    cpu_shares: 768
     security_opt:
       - no-new-privileges:true
     environment:

@@ -4,7 +4,6 @@ services:
     container_name: Wazuh-Indexer
     hostname: wazuh.indexer
     mem_limit: 4g
-    cpu_shares: 1024
     security_opt:
       - no-new-privileges:true
     restart: on-failure:5
@@ -38,7 +37,6 @@ services:
     container_name: Wazuh-Manager
     hostname: wazuh.manager
     mem_limit: 2g
-    cpu_shares: 768
     security_opt:
       - no-new-privileges:true
     restart: on-failure:5
@@ -79,7 +77,6 @@ services:
     container_name: Wazuh-Dashboard
     hostname: wazuh.dashboard
     mem_limit: 1g
-    cpu_shares: 512
     security_opt:
       - no-new-privileges:true
     restart: on-failure:5

@@ -5,7 +5,6 @@ services:
     environment:
       TZ: "America/Montreal"
     mem_limit: 4g
-    cpu_shares: 768
     security_opt:
       - no-new-privileges:true
     restart: on-failure:5

@@ -4,7 +4,6 @@ services:
     container_name: Jackett
     hostname: jackett
     mem_limit: 512m
-    cpu_shares: 768
     security_opt:
       - no-new-privileges:true
     userns_mode: keep-id

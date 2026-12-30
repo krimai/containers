@@ -4,7 +4,6 @@ services:
     container_name: Prowlarr
     hostname: prowlarr
     mem_limit: 512m
-    cpu_shares: 768
     security_opt:
       - no-new-privileges:true
     userns_mode: keep-id

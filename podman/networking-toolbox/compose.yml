@@ -4,7 +4,6 @@ services:
     container_name: Networking-Toolbox
     hostname: networking-toolbox
     mem_limit: 512m
-    cpu_shares: 512
     security_opt:
       - no-new-privileges:true
     userns_mode: keep-id
