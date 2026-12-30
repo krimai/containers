@@ -32,16 +32,6 @@ services:
       - /home/svc-podman/containers/data/wazuh/certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/indexer-key.pem:ro,z
       - /home/svc-podman/containers/data/wazuh/certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro,z
       - /home/svc-podman/containers/data/wazuh/certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro,z
-    healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          'curl -fks https://localhost:9200/_plugins/_security/health | grep -q ''"status":"UP"''',
-        ]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
 
   wazuh.manager:
     image: docker.io/wazuh/wazuh-manager:latest
@@ -80,19 +70,9 @@ services:
       - /home/svc-podman/containers/data/wazuh/certs/root-ca.pem:/var/wazuh-manager/etc/certs/root-ca.pem:ro,z
       - /home/svc-podman/containers/data/wazuh/certs/wazuh.manager.pem:/var/wazuh-manager/etc/certs/manager.pem:ro,z
       - /home/svc-podman/containers/data/wazuh/certs/wazuh.manager-key.pem:/var/wazuh-manager/etc/certs/manager-key.pem:ro,z
-    healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "curl -k -s -o /dev/null https://localhost:55000 || exit 1",
-        ]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 60s
     depends_on:
       wazuh.indexer:
-        condition: service_healthy
+        condition: service_started
 
   wazuh.dashboard:
     image: docker.io/wazuh/wazuh-dashboard:latest
@@ -125,26 +105,11 @@ services:
       - /home/svc-podman/containers/data/wazuh/certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/config/certs/dashboard.pem:ro,z
       - /home/svc-podman/containers/data/wazuh/certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/config/certs/dashboard-key.pem:ro,z
       - /home/svc-podman/containers/data/wazuh/certs/root-ca.pem:/usr/share/wazuh-dashboard/config/certs/root-ca.pem:ro,z
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "curl",
-          "-k",
-          "-s",
-          "-o",
-          "/dev/null",
-          "https://localhost:5601/login",
-        ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
     depends_on:
       wazuh.indexer:
-        condition: service_healthy
+        condition: service_started
       wazuh.manager:
-        condition: service_healthy
+        condition: service_started
 
 volumes:
   wazuh-manager-api-config:

@@ -15,9 +15,3 @@ services:
     environment:
       DOZZLE_AUTH_PROVIDER: simple
       TZ: "America/Montreal"
-    healthcheck:
-      test: ["CMD", "/dozzle", "healthcheck"]
-      interval: 3s
-      timeout: 30s
-      retries: 5
-      start_period: 30s
