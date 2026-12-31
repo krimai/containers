@@ -1,14 +1,47 @@
+# EditorConfig
 root = true
 
+# Configuration générale
 [*]
 charset = utf-8
 end_of_line = lf
 insert_final_newline = true
+trim_trailing_whitespace = true
 indent_style = space
+indent_size = 4
+
+# YAML : Podman Compose et Ansible
+[*.{yaml,yml}]
 indent_size = 2
 
+# JSON
+[*.json]
+indent_size = 2
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = 120
+
+# Bash
+[*.sh]
+indent_size = 4
+
+# Python
 [*.py]
 indent_size = 4
 
-[*.sh]
-indent_size = 2
+# Quadlet et systemd
+[*.{container,volume,network,pod}]
+indent_size = 4
+
+# Fichiers de configuration
+[*.conf]
+indent_size = 4
+
+# Git
+[.gitignore]
+insert_final_newline = true
+
+[.gitattributes]
+insert_final_newline = true
