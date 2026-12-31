@@ -93,3 +93,50 @@ de ports sont surchargées par des variables du `.env`; certaines stacks
 nécessitent également `PODMAN_UID` et `PODMAN_GID`. Valider chaque stack avec
 `podman-compose -f compose.yml config` avant le déploiement. Aucun conteneur
 n'a été déployé dans le cadre de ce dépôt.
+
+### Ports utilisés
+
+Les ports ci-dessous sont les ports hôtes configurés dans les `.env` actuels.
+La notation `hôte → conteneur` indique le port publié par Compose et le port
+écouté dans le conteneur. Ces valeurs peuvent être modifiées dans le `.env` de
+chaque stack.
+
+| Stack | Ports hôte → conteneur |
+| --- | --- |
+| DEV / Calibre | `8080 → 8080`, `8181 → 8181`, `8081 → 8081` |
+| DEV / Calibre-Web | `8083 → 8083` |
+| DEV / Kapowarr | `5656 → 5656` |
+| DEV / Lidarr | `8686 → 8686` |
+| DEV / LiveBook | `8590 → 8080`, `8591 → 8591` |
+| DEV / Obsidian | `3000 → 3000`, `3001 → 3001` |
+| DEV / Prowlarr | `9696 → 9696` |
+| DEV / qBittorrent | WebUI `9865` (réseau hôte) |
+| DEV / Radarr | `7878 → 7878` |
+| DEV / Sonarr | `8989 → 8989` |
+| DEV / TinyMediaManager | `5900 → 5900` (VNC), `4000 → 4000` (Web) |
+| Dozzle | `2892 → 8080` |
+| IT Tools | `5545 → 80` |
+| Jackett | `9117 → 9117` |
+| Kavita / Komf | `5471 → 5000`, `8085 → 8085` |
+| MeTube | `5992 → 8081` |
+| MySpeed | `5216 → 5216` |
+| Networking Toolbox | `8888 → 3000` |
+| OmniTools | `8678 → 80` |
+| SearXNG | `5148 → 8080` |
+| Semaphore PostgreSQL | `5433 → 5432` |
+| Semaphore UI | `3000 → 3000` |
+| Speedtest | `8004 → 3000` |
+| Speedtest Tracker | `8080 → 80` |
+| Uptime Kuma | `3444 → 3001` |
+| Vault | `5555 → 8200` |
+| Wallos | `3500 → 80` |
+
+Home Assistant utilise aussi le réseau hôte et n'a pas de publication de port
+Compose ; son interface utilise le port HTTP par défaut `8123`.
+qBittorrent est en réseau hôte également ; seul son port WebUI `9865` est
+configuré dans Compose.
+
+Attention aux ports hôtes en doublon si les stacks concernées sont lancées
+simultanément : `8080` entre Speedtest Tracker et DEV / Calibre, et `3000`
+entre Semaphore UI et DEV / Obsidian. Modifier l'un des ports dans le `.env`
+correspondant avant de démarrer les deux stacks.
