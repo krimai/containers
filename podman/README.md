@@ -53,6 +53,20 @@ des données sensibles et un exemplaire sur le même hôte/disque n'est pas une
 sauvegarde suffisante. Tester périodiquement la restauration selon la
 procédure Vault et préserver séparément les parts Shamir nécessaires.
 
+### Semaphore UI et PostgreSQL
+
+La stack `semaphoreui/` utilise l'image `postgres:19-alpine`. Depuis PostgreSQL
+18, l'image officielle range les données dans un sous-répertoire versionné sous
+`/var/lib/postgresql` ; le bind mount doit donc cibler ce répertoire parent,
+pas `/var/lib/postgresql/data`. L'image Alpine utilise l'utilisateur
+`postgres` avec l'UID/GID `70`, repris dans le mapping rootless `keep-id`.
+Le répertoire hôte est `/home/svc-podman/containers/data/semaphore/postgres`
+et le montage utilise le label SELinux privé `:Z`.
+
+Le port hôte de l'interface Semaphore est `5500` ; PostgreSQL utilise `5433`.
+Un changement de version majeure PostgreSQL nécessite une migration des données
+et ne se fait pas en changeant uniquement le tag de l'image.
+
 Avant validation ou déploiement, dans le shell de l'utilisateur Podman :
 
 ```sh
@@ -124,7 +138,7 @@ chaque stack.
 | OmniTools | `8678 → 80` |
 | SearXNG | `5148 → 8080` |
 | Semaphore PostgreSQL | `5433 → 5432` |
-| Semaphore UI | `3000 → 3000` |
+| Semaphore UI | `5500 → 3000` |
 | Speedtest | `8004 → 3000` |
 | Speedtest Tracker | `8080 → 80` |
 | Uptime Kuma | `3444 → 3001` |
@@ -137,6 +151,5 @@ qBittorrent est en réseau hôte également ; seul son port WebUI `9865` est
 configuré dans Compose.
 
 Attention aux ports hôtes en doublon si les stacks concernées sont lancées
-simultanément : `8080` entre Speedtest Tracker et DEV / Calibre, et `3000`
-entre Semaphore UI et DEV / Obsidian. Modifier l'un des ports dans le `.env`
-correspondant avant de démarrer les deux stacks.
+simultanément : `8080` entre Speedtest Tracker et DEV / Calibre. Modifier l'un
+des ports dans le `.env` correspondant avant de démarrer les deux stacks.

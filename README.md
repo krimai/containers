@@ -6,9 +6,7 @@ Ce dépôt regroupe des stacks Compose pour le homelab :
 - `podman/` : variantes destinées à Podman rootless sur un hôte Linux.
 
 Les variantes Podman, leurs variables d'environnement et leurs limites sont
-détaillées dans [podman/README.md](./podman/README.md). La documentation de la
-stack Wazuh Docker se trouve dans
-[docker/wazuh/README.md](./docker/wazuh/README.md).
+détaillées dans [podman/README.md](./podman/README.md).
 
 ## Organisation
 
@@ -54,10 +52,10 @@ ports, permissions et dépendances.
 
 ### Particularités Podman rootless
 
-- Wazuh n'a actuellement pas d'équivalent Podman dans ce dépôt ; sa
-  documentation et ses ports concernent la stack Docker.
 - Home Assistant et qBittorrent conservent le réseau hôte ; la découverte
   locale peut être limitée selon l'hôte Podman, notamment sous WSL.
+- Semaphore utilise les ports hôtes `5500` pour l'interface et `5433` pour
+  PostgreSQL.
 - L'inventaire des ports utilisés par les stacks Podman et les collisions
   possibles est détaillé dans
   [le README Podman](./podman/README.md#ports-utilisés).
