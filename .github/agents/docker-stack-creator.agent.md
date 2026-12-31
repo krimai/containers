@@ -41,7 +41,7 @@ services:
       TZ: "America/Montreal"
       PUID: 1027 # seulement si l'image le supporte
       PGID: 100 # seulement si l'image le supporte
-    healthcheck:
+    healthcheck: # seulement si l'image le supporte
       test: ["CMD", "curl", "-f", "http://localhost:<port>/"]
       interval: 30s
       timeout: 10s
