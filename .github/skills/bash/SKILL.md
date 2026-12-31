@@ -10,3 +10,6 @@ Pour chaque script :
 - ShellCheck.
 
 Pour les scripts critiques, prévoir `--dry-run` lorsque pertinent.
+
+Dans ce dépôt, toute modification d'une stack Podman doit aussi maintenir à
+jour l'inventaire des ports dans `podman/README.md`.

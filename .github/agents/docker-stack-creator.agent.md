@@ -77,6 +77,9 @@ Ajoutez une ligne dans le tableau existant (trié par ordre alphabétique) :
 | **<Nom affiché>** | <Description française courte> | `<host-port>` |
 ```
 
+Pour toute création ou modification d'une stack Podman dans ce dépôt, mettez
+également à jour l'inventaire des ports dans `podman/README.md`.
+
 ## Contraintes
 
 - NE PAS coder en dur les mots de passe, jetons ou clés API — toujours utiliser `${VARIABLE}`

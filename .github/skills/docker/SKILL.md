@@ -13,3 +13,6 @@ Workflow :
 10. vérifier le service.
 
 Ne jamais supprimer volume ou données sans validation explicite.
+
+Dans ce dépôt, toute modification d'une stack Podman doit aussi maintenir à
+jour l'inventaire des ports dans `podman/README.md`.

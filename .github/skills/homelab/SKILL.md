@@ -27,3 +27,6 @@ Toujours déterminer où une commande doit être exécutée :
 - conteneur.
 
 Ne jamais exécuter une commande Docker sur WSL si le conteneur appartient au Synology.
+
+Dans ce dépôt, toute modification d'une stack Podman doit aussi maintenir à
+jour l'inventaire des ports dans `podman/README.md`.

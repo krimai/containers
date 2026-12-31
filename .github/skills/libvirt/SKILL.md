@@ -14,3 +14,6 @@ Outils :
 `virt-manager`
 
 Ne jamais supposer que `/dev/kvm` est disponible sous WSL.
+
+Dans ce dépôt, toute modification d'une stack Podman doit aussi maintenir à
+jour l'inventaire des ports dans `podman/README.md`.

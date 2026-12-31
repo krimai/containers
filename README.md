@@ -53,6 +53,8 @@ ports, permissions et dépendances.
   Les équipements Syslog doivent être configurés pour `5514`.
 - Home Assistant et qBittorrent conservent le réseau hôte ; la découverte
   locale peut être limitée selon l'hôte Podman, notamment sous WSL.
+- L'inventaire des ports utilisés par les stacks Podman et les collisions
+  possibles est détaillé dans [le README Podman](./podman/README.md#ports-utilisés).
 - Les stacks qui montent l'API Podman nécessitent le socket rootless. L'accès à
   ce socket permet au conteneur de contrôler les conteneurs de l'utilisateur.
 

@@ -16,3 +16,6 @@ Avant modification :
 - vérifier le gestionnaire de paquets.
 
 Ne pas désactiver SELinux pour contourner un problème.
+
+Dans ce dépôt, toute modification d'une stack Podman doit aussi maintenir à
+jour l'inventaire des ports dans `podman/README.md`.
