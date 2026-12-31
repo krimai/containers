@@ -6,8 +6,8 @@ Ce dépôt regroupe des stacks Compose pour le homelab :
 - `podman/` : variantes destinées à Podman rootless sur un hôte Linux.
 
 Les variantes Podman, leurs variables d'environnement et leurs limites sont
-détaillées dans [podman/README.md](./podman/README.md). La documentation Wazuh,
-commune aux deux moteurs, se trouve dans
+détaillées dans [podman/README.md](./podman/README.md). La documentation de la
+stack Wazuh Docker se trouve dans
 [docker/wazuh/README.md](./docker/wazuh/README.md).
 
 ## Organisation
@@ -18,18 +18,23 @@ containers/
 │   └── <stack>/docker-compose.yml
 ├── podman/
 │   ├── README.md
-│   └── <stack>/
-│       ├── compose.yml
-│       └── .env
+│   ├── <stack>/
+│   │   ├── compose.yml
+│   │   └── .env
+│   └── DEV/
+│       └── <stack>/
+│           ├── compose.yml
+│           └── .env
 └── README.md
 ```
 
-Les fichiers Compose se trouvent sous `docker/<stack>/` et `podman/<stack>/`.
+Les fichiers Compose se trouvent sous `docker/<stack>/`, `podman/<stack>/` et
+`podman/DEV/<stack>/`.
 Pour afficher les stacks disponibles :
 
 ```sh
 find docker -mindepth 2 -maxdepth 2 -name docker-compose.yml -print | sort
-find podman -mindepth 2 -maxdepth 2 -name compose.yml -print | sort
+find podman -mindepth 2 -maxdepth 3 -name compose.yml -print | sort
 ```
 
 Le Compose Docker de Portainer est vide. Le dossier
@@ -49,12 +54,13 @@ ports, permissions et dépendances.
 
 ### Particularités Podman rootless
 
-- Wazuh publie son écoute Syslog UDP sur `5514` vers le port conteneur `514`.
-  Les équipements Syslog doivent être configurés pour `5514`.
+- Wazuh n'a actuellement pas d'équivalent Podman dans ce dépôt ; sa
+  documentation et ses ports concernent la stack Docker.
 - Home Assistant et qBittorrent conservent le réseau hôte ; la découverte
   locale peut être limitée selon l'hôte Podman, notamment sous WSL.
 - L'inventaire des ports utilisés par les stacks Podman et les collisions
-  possibles est détaillé dans [le README Podman](./podman/README.md#ports-utilisés).
+  possibles est détaillé dans
+  [le README Podman](./podman/README.md#ports-utilisés).
 - Les stacks qui montent l'API Podman nécessitent le socket rootless. L'accès à
   ce socket permet au conteneur de contrôler les conteneurs de l'utilisateur.
 
