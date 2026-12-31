@@ -1,5 +1,33 @@
 ---
+
 profile: production
+
 exclude_paths:
-  - .cache/
-  - .github/
+
+- .git/
+- .venv/
+- venv/
+- .cache/
+
+use_default_rules: true
+
+strict: true
+
+offline: false
+
+warn_list:
+
+- experimental
+- yaml[line-length]
+
+skip_list: []
+
+kinds:
+
+- playbook: "\*_/playbooks/_.{yml,yaml}"
+- tasks: "\*_/tasks/_.{yml,yaml}"
+- meta: "\*_/meta/_.{yml,yaml}"
+- vars: "\*_/vars/_.{yml,yaml}"
+- defaults: "\*_/defaults/_.{yml,yaml}"
+- handlers: "\*_/handlers/_.{yml,yaml}"
+- role: "\*_/roles/_"
