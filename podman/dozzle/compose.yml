@@ -2,15 +2,22 @@ services:
   dozzle:
     container_name: Dozzle
     image: docker.io/amir20/dozzle:latest
+
     mem_limit: 192m
+
     security_opt:
       - no-new-privileges:true
+      - label=disable
+
     restart: on-failure:5
+
     ports:
       - "${DOZZLE_PORT:-2892}:8080"
+
     volumes:
       - "${PODMAN_SOCKET:?Set PODMAN_SOCKET}:/var/run/docker.sock"
       - /home/svc-podman/containers/data/dozzle:/data:rw,Z
+
     environment:
       DOZZLE_AUTH_PROVIDER: simple
-      TZ: "America/Montreal"
+      TZ: America/Montreal
