@@ -1,0 +1,42 @@
+services:
+  vault:
+    image: docker.io/hashicorp/vault:2.2.3
+    container_name: Vault
+    hostname: vault
+    command: server
+    userns_mode: keep-id
+    user: "${PODMAN_UID:-315600006}:${PODMAN_GID:-315600006}"
+    mem_limit: 512m
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:5
+    ports:
+      - "${VAULT_PORT:-5555}:8200"
+    volumes:
+      - /home/svc-podman/containers/data/vault/config:/vault/config:rw,Z
+      - /home/svc-podman/containers/data/vault/data:/vault/data:rw,Z
+      - /home/svc-podman/containers/data/vault/backups:/vault/backups:rw,Z
+    environment:
+      TZ: "America/Montreal"
+      VAULT_LOCAL_CONFIG: |
+        {
+          "storage": {
+            "raft": {
+              "path": "/vault/data",
+              "node_id": "vault-podman01"
+            }
+          },
+          "listener": [
+            {
+              "tcp": {
+                "address": "0.0.0.0:8200",
+                "cluster_address": "0.0.0.0:8201",
+                "tls_disable": true
+              }
+            }
+          ],
+          "api_addr": "https://vault.lab.krimai.synology.me",
+          "cluster_addr": "https://vault:8201",
+          "disable_mlock": true,
+          "ui": true
+        }
