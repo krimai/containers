@@ -17,6 +17,7 @@ services:
     volumes:
       - "${PODMAN_SOCKET:?Set PODMAN_SOCKET}:/var/run/docker.sock"
       - /home/svc-podman/containers/data/dozzle:/data:rw,Z
+      - /home/svc-podman/containers/data/dozzle/users.yml:/data/users.yml:ro,Z
 
     environment:
       DOZZLE_AUTH_PROVIDER: simple
