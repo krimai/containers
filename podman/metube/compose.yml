@@ -10,7 +10,7 @@ services:
     ports:
       - "${METUBE_PORT:-5992}:8081"
     volumes:
-      - /home/svc-podman/containers/data/metube:/downloads:rw,Z
+      - /mnt/synology/metube:/downloads:rw,Z
     environment:
       UID: ${PODMAN_UID:?Set PODMAN_UID}
       GID: ${PODMAN_GID:?Set PODMAN_GID}
