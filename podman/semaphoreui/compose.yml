@@ -1,6 +1,6 @@
 services:
   semaphore-postgres:
-    image: docker.io/postgres:16-alpine
+    image: docker.io/postgres:19-alpine
     mem_limit: 192m
     restart: on-failure:5
     userns_mode: "keep-id:uid=999,gid=999"
