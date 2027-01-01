@@ -22,6 +22,7 @@ services:
       - "${SEMAPHORE_UI_PORT:-5500}:3000"
     volumes:
       - /home/svc-podman/containers/data/semaphore/data:/tmp/semaphore:Z
+      - /home/svc-podman/containers/data/dockhand/stacks/podman01/semaphoreui/requirements.txt:/etc/semaphore/requirements.txt:ro,Z
     environment:
       TZ: "America/Montreal"
       SEMAPHORE_DB_USER: semaphore
