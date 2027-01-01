@@ -32,3 +32,6 @@ services:
     command:
       - server
       - -config=/vault/config/vault.hcl
+      - -log-level=trace
+    stdin_open: true
+    tty: true
