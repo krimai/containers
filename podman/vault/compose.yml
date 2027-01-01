@@ -1,0 +1,34 @@
+services:
+  vault:
+    container_name: vault
+    image: docker.io/hashicorp/vault:2.2.3
+
+    mem_limit: 512m
+
+    restart: on-failure:5
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    ports:
+      - "10.10.10.30:${VAULT_PORT:-8200}:8200"
+
+    volumes:
+      # Configuration Vault
+      - /home/svc-podman/containers/config/vault/vault.hcl:/vault/config/vault.hcl:ro,Z
+
+      # Certificats émis et renouvelés par Certmonger
+      - /etc/pki/vault:/vault/tls:ro
+
+      # Stockage Raft persistant
+      - /home/svc-podman/containers/data/vault/raft:/vault/data:Z
+
+    environment:
+      TZ: America/Montreal
+
+    command:
+      - server
+      - -config=/vault/config/vault.hcl
