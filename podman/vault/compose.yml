@@ -5,7 +5,7 @@ services:
 
     mem_limit: 512m
 
-    restart: no #on-failure:5
+    restart: on-failure:5
 
     security_opt:
       - no-new-privileges:true
@@ -31,7 +31,5 @@ services:
 
     command:
       - server
-      #- -config=/vault/config/vault.hcl
-      - -log-level=trace
     stdin_open: true
     tty: true
