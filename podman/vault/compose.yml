@@ -14,7 +14,7 @@ services:
       - ALL
 
     ports:
-      - "10.10.10.30:${VAULT_PORT:-8200}:8200"
+      - "10.10.10.30:${VAULT_PORT:-8300}:8200"
 
     volumes:
       # Configuration Vault
