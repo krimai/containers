@@ -5,7 +5,7 @@ services:
 
     mem_limit: 512m
 
-    restart: on-failure:5
+    restart: no #on-failure:5
 
     security_opt:
       - no-new-privileges:true
@@ -14,7 +14,7 @@ services:
       - ALL
 
     ports:
-      - "10.10.10.30:${VAULT_PORT:-8300}:8200"
+      - "10.10.10.30:${VAULT_PORT:-8200}:8200"
 
     volumes:
       # Configuration Vault
